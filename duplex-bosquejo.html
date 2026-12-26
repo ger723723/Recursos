@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dúplex sobre el garaje</title>
+<meta name="claude:search" content="Bosquejo de anteproyecto de un dúplex de dos plantas construido sobre un garaje existente de 8,50 por 4,30 metros. Incluye planta baja con living comedor y baño de servicio bajo la escalera, planta alta con dormitorio principal, dormitorio secundario y baño completo, más un corte longitudinal y la vista del frente, todos dibujados en SVG con cotas en metros. También trae tablas de superficies, datos de la escalera y notas constructivas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: una columna de fichas técnicas; cada plano es una figura a sangre con su pie. */
+:root{
+  color-scheme: light;
+  --paper:#eceff2;
+  --surface:#ffffff;
+  --ink:#16202b;
+  --muted:#5d6b79;
+  --line:#c6cfd8;
+  --rule:#dde3e9;
+  --accent:#0d6b7b;
+  --accent-soft:#dceaed;
+  --new:#b8512a;
+  --floor:#ffffff;
+  --void:#e4e9ee;
+  --wall:#16202b;
+  --wall-in:#3b4b5a;
+  --shade:#f1f4f6;
+  --display:'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --body:'IBM Plex Sans', system-ui, sans-serif;
+  --mono:'IBM Plex Mono', ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --paper:#0e141a;
+    --surface:#161e26;
+    --ink:#e4ebf1;
+    --muted:#92a1b0;
+    --line:#35434f;
+    --rule:#243039;
+    --accent:#4fb6c7;
+    --accent-soft:#113038;
+    --new:#e08a5e;
+    --floor:#1b242d;
+    --void:#111920;
+    --wall:#b7c5d1;
+    --wall-in:#7d8e9d;
+    --shade:#121a21;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --paper:#0e141a; --surface:#161e26; --ink:#e4ebf1; --muted:#92a1b0;
+  --line:#35434f; --rule:#243039; --accent:#4fb6c7; --accent-soft:#113038;
+  --new:#e08a5e; --floor:#1b242d; --void:#111920; --wall:#b7c5d1;
+  --wall-in:#7d8e9d; --shade:#121a21;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--body); font-size:16px; line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1020px; margin:0 auto; padding:28px 18px 70px}
+header.top{border-bottom:2px solid var(--ink); padding-bottom:18px; margin-bottom:26px}
+.eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); margin:0 0 6px}
+h1{font-family:var(--display); font-weight:700; font-size:clamp(28px,5vw,40px); line-height:1.08; margin:0 0 10px; text-wrap:balance}
+.lede{color:var(--muted); max-width:66ch; margin:0}
+h2{font-family:var(--display); font-weight:600; font-size:22px; letter-spacing:.01em; margin:0 0 4px; text-wrap:balance}
+h3{font-family:var(--display); font-weight:600; font-size:16px; letter-spacing:.06em; text-transform:uppercase; margin:0 0 10px; color:var(--muted)}
+p{margin:0 0 12px}
+section{margin:0 0 30px}
+figure{margin:0 0 30px; background:var(--surface); border:1px solid var(--rule); border-radius:4px; padding:18px 16px 14px; overflow-x:auto}
+figure svg{display:block; width:100%; min-width:620px; max-width:100%; height:auto}
+figcaption{margin-top:12px; padding-top:10px; border-top:1px solid var(--rule); color:var(--muted); font-size:14px}
+figcaption b{color:var(--ink); font-weight:600}
+.fig-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; margin-bottom:8px}
+.fig-head .num{font-family:var(--mono); font-size:12px; color:var(--accent); border:1px solid var(--accent); border-radius:2px; padding:1px 6px}
+.cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:12px}
+.card{background:var(--surface); border:1px solid var(--rule); border-radius:4px; padding:14px 15px}
+.card .k{font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+.card .v{font-family:var(--display); font-weight:700; font-size:26px; font-variant-numeric:tabular-nums; margin:2px 0 1px}
+.card .n{font-size:13.5px; color:var(--muted)}
+table{width:100%; border-collapse:collapse; background:var(--surface); border:1px solid var(--rule); border-radius:4px; font-size:15px}
+caption{text-align:left; font-family:var(--display); font-weight:600; font-size:16px; padding:0 0 8px}
+th,td{text-align:left; padding:9px 13px; border-bottom:1px solid var(--rule)}
+th{font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:500}
+td.n{text-align:right; font-family:var(--mono); font-variant-numeric:tabular-nums}
+tbody tr:last-child td{border-bottom:none}
+tr.sum td{background:var(--shade); font-weight:600}
+ul{margin:0 0 12px; padding-left:20px}
+li{margin-bottom:7px}
+li::marker{color:var(--accent)}
+.note{border-left:3px solid var(--new); background:var(--surface); padding:13px 16px; border-radius:0 4px 4px 0; font-size:15px}
+.note strong{color:var(--new)}
+.legend{display:flex; flex-wrap:wrap; gap:14px 22px; font-size:13px; color:var(--muted); margin-top:10px}
+.legend span{display:flex; align-items:center; gap:7px}
+.sw{width:22px; height:0; border-top:3px solid currentColor; display:inline-block}
+.sw.acc{color:var(--accent)}
+.sw.wl{border-top-width:7px; color:var(--wall)}
+.sw.dash{border-top-style:dashed; border-top-width:2px; color:var(--muted)}
+footer{border-top:1px solid var(--rule); padding-top:16px; color:var(--muted); font-size:13.5px}
+/* dibujo */
+.wall{fill:var(--wall)}
+.wallin{fill:var(--wall-in)}
+.floor{fill:var(--floor)}
+.void{fill:var(--void)}
+.shade{fill:var(--shade)}
+.cut{fill:var(--wall)}
+.gap{fill:var(--floor)}
+.op{fill:none; stroke:var(--accent); stroke-width:2.2; stroke-linecap:round}
+.op-thin{fill:none; stroke:var(--accent); stroke-width:1.6}
+.fx{fill:var(--floor); stroke:var(--line); stroke-width:2; stroke-linejoin:round}
+.fxl{fill:none; stroke:var(--line); stroke-width:2}
+.st{fill:none; stroke:var(--line); stroke-width:1.8}
+.st-over{fill:none; stroke:var(--line); stroke-width:1.4; stroke-dasharray:7 6; opacity:.75}
+.ghost{fill:none; stroke:var(--muted); stroke-width:1.6; stroke-dasharray:9 7; opacity:.75}
+.ghostf{fill:var(--shade); stroke:var(--muted); stroke-width:1.6; stroke-dasharray:9 7; opacity:.9}
+.dim{fill:none; stroke:var(--muted); stroke-width:1.2}
+.lead{fill:none; stroke:var(--muted); stroke-width:1.1; stroke-dasharray:4 4}
+.arr{fill:none; stroke:var(--accent); stroke-width:2}
+text{font-family:var(--body)}
+.t-room{fill:var(--ink); font-family:var(--display); font-weight:600; font-size:16px; letter-spacing:.07em}
+.t-sub{fill:var(--muted); font-family:var(--mono); font-size:13px}
+.t-small{fill:var(--muted); font-family:var(--body); font-size:13px}
+.t-dim{fill:var(--muted); font-family:var(--mono); font-size:13.5px; letter-spacing:.02em}
+.t-edge{fill:var(--muted); font-family:var(--mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase}
+.t-acc{fill:var(--accent); font-family:var(--mono); font-size:12.5px; letter-spacing:.06em}
+.t-new{fill:var(--new); font-family:var(--mono); font-size:12.5px; letter-spacing:.06em}
+.t-level{fill:var(--accent); font-family:var(--mono); font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow">Anteproyecto · bosquejo para revisar</p>
+  <h1>Dúplex sobre el garaje</h1>
+  <p class="lede">Dos plantas de 8,50 × 4,30 m en el espacio donde hoy entra el auto, entre la medianera y la cocina existente. Abajo, living comedor abierto a la cocina que ya está construida, con un baño de servicio bajo la escalera. Arriba, dormitorio principal, dormitorio para chico o adolescente y baño completo.</p>
+</header>
+
+<section>
+  <div class="cards">
+    <div class="card"><div class="k">Huella</div><div class="v">8,50 × 4,30</div><div class="n">metros, medida exterior</div></div>
+    <div class="card"><div class="k">Superficie nueva</div><div class="v">73,1 m²</div><div class="n">36,55 m² por planta</div></div>
+    <div class="card"><div class="k">Programa</div><div class="v">2 dorm.</div><div class="n">+ baño completo + toilette</div></div>
+    <div class="card"><div class="k">Altura total</div><div class="v">5,45 m</div><div class="n">hasta la losa de techo</div></div>
+  </div>
+</section>
+
+<!-- ============================ PLANTA BAJA ============================ -->
+<figure>
+  <div class="fig-head"><span class="num">01</span><h2>Planta baja</h2></div>
+  <svg viewBox="0 0 1000 730" role="img" aria-label="Planta baja: un living comedor de unos 26 metros cuadrados ocupa casi todo el rectángulo de 8,50 por 4,30 metros, con la escalera recta apoyada contra la medianera del fondo y, debajo de su tramo alto, un baño de servicio de 1,60 por 1,70 metros con inodoro y lavamanos. La puerta de entrada y una ventana de 2,40 metros dan al patio; un vano de 1,60 metros conecta con la cocina existente.">
+    <g transform="translate(90,80)">
+
+      <!-- piso -->
+      <rect class="floor" x="20" y="20" width="810" height="390"/>
+
+      <!-- muros exteriores -->
+      <path class="wall" fill-rule="evenodd" d="M0 0 H850 V430 H0 Z M20 20 V410 H830 V20 Z"/>
+
+      <!-- muros del bano de servicio -->
+      <rect class="wallin" x="320" y="20" width="10" height="180"/>
+      <rect class="wallin" x="490" y="20" width="10" height="180"/>
+      <rect class="wallin" x="320" y="190" width="180" height="10"/>
+
+      <!-- escalera -->
+      <rect class="st" x="100" y="20" width="390" height="100"/>
+      <line class="st" x1="126" y1="20" x2="126" y2="120"/>
+      <line class="st" x1="152" y1="20" x2="152" y2="120"/>
+      <line class="st" x1="178" y1="20" x2="178" y2="120"/>
+      <line class="st" x1="204" y1="20" x2="204" y2="120"/>
+      <line class="st" x1="230" y1="20" x2="230" y2="120"/>
+      <line class="st" x1="256" y1="20" x2="256" y2="120"/>
+      <line class="st" x1="282" y1="20" x2="282" y2="120"/>
+      <line class="st" x1="308" y1="20" x2="308" y2="120"/>
+      <line class="st-over" x1="334" y1="20" x2="334" y2="120"/>
+      <line class="st-over" x1="360" y1="20" x2="360" y2="120"/>
+      <line class="st-over" x1="386" y1="20" x2="386" y2="120"/>
+      <line class="st-over" x1="412" y1="20" x2="412" y2="120"/>
+      <line class="st-over" x1="438" y1="20" x2="438" y2="120"/>
+      <line class="st-over" x1="464" y1="20" x2="464" y2="120"/>
+      <line class="arr" x1="140" y1="70" x2="455" y2="70"/>
+      <polygon fill="var(--accent)" points="470,70 452,63 452,77"/>
+      <rect fill="var(--floor)" x="146" y="48" width="252" height="17"/>
+      <text class="t-acc" x="150" y="60">SUBE · 16 escalones de 17,2 cm</text>
+
+      <!-- placard bajo escalera -->
+      <rect class="ghost" x="104" y="24" width="212" height="92"/>
+      <line class="lead" x1="210" y1="120" x2="210" y2="142"/>
+      <text class="t-small" x="210" y="157" text-anchor="middle">Placard bajo escalera</text>
+
+      <!-- bano de servicio: artefactos -->
+      <rect class="fx" x="420" y="20" width="42" height="16"/>
+      <ellipse class="fx" cx="441" cy="57" rx="19" ry="23"/>
+      <rect class="fx" x="336" y="145" width="62" height="42"/>
+      <ellipse class="fxl" cx="367" cy="166" rx="21" ry="14"/>
+      <text class="t-room" x="412" y="108" text-anchor="middle" font-size="14">BAÑO DE</text>
+      <text class="t-room" x="412" y="126" text-anchor="middle" font-size="14">SERVICIO</text>
+
+      <!-- puerta del bano -->
+      <rect class="gap" x="400" y="190" width="80" height="10"/>
+      <path class="op-thin" d="M400 195 A80 80 0 0 0 480 275"/>
+      <line class="op" x1="480" y1="195" x2="480" y2="275"/>
+
+      <!-- puerta de entrada -->
+      <rect class="gap" x="60" y="410" width="90" height="20"/>
+      <path class="op-thin" d="M60 410 A90 90 0 0 1 150 320"/>
+      <line class="op" x1="150" y1="410" x2="150" y2="320"/>
+      <text class="t-acc" x="105" y="462" text-anchor="middle">ENTRADA 0,90</text>
+
+      <!-- ventana living -->
+      <rect class="gap" x="210" y="410" width="240" height="20"/>
+      <line class="op" x1="210" y1="414" x2="450" y2="414"/>
+      <line class="op" x1="210" y1="426" x2="450" y2="426"/>
+      <line class="op-thin" x1="210" y1="420" x2="450" y2="420"/>
+      <text class="t-acc" x="330" y="462" text-anchor="middle">VENTANA 2,40 × 1,50</text>
+
+      <!-- vano a cocina -->
+      <rect class="gap" x="540" y="410" width="160" height="20"/>
+      <line class="op" x1="540" y1="410" x2="540" y2="430"/>
+      <line class="op" x1="700" y1="410" x2="700" y2="430"/>
+      <text class="t-acc" x="620" y="392" text-anchor="middle">VANO 1,60 A LA COCINA</text>
+
+      <!-- contexto -->
+      <rect class="ghostf" x="470" y="430" width="380" height="120"/>
+      <text class="t-small" x="660" y="482" text-anchor="middle">COCINA EXISTENTE</text>
+      <text class="t-small" x="660" y="502" text-anchor="middle">no se construye</text>
+      <text class="t-small" x="235" y="492" text-anchor="middle">Patio · acceso desde el pasillo</text>
+
+      <!-- etiquetas de lindero -->
+      <text class="t-edge" x="425" y="-14" text-anchor="middle">Medianera · vecinos</text>
+      <text class="t-edge" x="-30" y="215" text-anchor="middle" transform="rotate(-90 -30 215)">Pasillo comunero</text>
+      <text class="t-edge" x="880" y="215" text-anchor="middle" transform="rotate(90 880 215)">Medianera · vecinos</text>
+
+      <!-- rotulo del ambiente -->
+      <text class="t-room" x="300" y="320">LIVING COMEDOR</text>
+      <text class="t-sub" x="300" y="342">≈ 26 m² · altura libre 2,55 m</text>
+
+      <!-- cotas -->
+      <line class="dim" x1="0" y1="-48" x2="850" y2="-48"/>
+      <line class="dim" x1="0" y1="-54" x2="0" y2="-42"/>
+      <line class="dim" x1="850" y1="-54" x2="850" y2="-42"/>
+      <rect fill="var(--surface)" x="383" y="-62" width="84" height="18"/>
+      <text class="t-dim" x="425" y="-48" text-anchor="middle" dominant-baseline="middle">8,50</text>
+      <line class="dim" x1="-58" y1="0" x2="-58" y2="430"/>
+      <line class="dim" x1="-64" y1="0" x2="-52" y2="0"/>
+      <line class="dim" x1="-64" y1="430" x2="-52" y2="430"/>
+      <rect fill="var(--surface)" x="-72" y="196" width="28" height="38"/>
+      <text class="t-dim" x="-58" y="215" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 -58 215)">4,30</text>
+
+      <!-- cota parcial de la escalera -->
+      <line class="dim" x1="100" y1="585" x2="490" y2="585"/>
+      <line class="dim" x1="100" y1="579" x2="100" y2="591"/>
+      <line class="dim" x1="490" y1="579" x2="490" y2="591"/>
+      <text class="t-dim" x="295" y="578" text-anchor="middle">3,90 · desarrollo de escalera</text>
+      <line class="dim" x1="330" y1="610" x2="490" y2="610"/>
+      <line class="dim" x1="330" y1="604" x2="330" y2="616"/>
+      <line class="dim" x1="490" y1="604" x2="490" y2="616"/>
+      <text class="t-dim" x="410" y="632" text-anchor="middle">1,60 baño</text>
+      <line class="lead" x1="100" y1="130" x2="100" y2="575"/>
+      <line class="lead" x1="490" y1="210" x2="490" y2="575"/>
+      <line class="lead" x1="330" y1="210" x2="330" y2="600"/>
+
+      <!-- marca de corte A-A -->
+      <line class="dim" x1="-20" y1="70" x2="880" y2="70" stroke-dasharray="18 6 4 6" stroke="var(--new)" stroke-width="1.6"/>
+      <text class="t-new" x="-20" y="58">A</text>
+      <text class="t-new" x="866" y="58">A</text>
+    </g>
+  </svg>
+  <figcaption><b>Planta baja.</b> La escalera recta se apoya contra la medianera del fondo, el lado sin aberturas, y deja todo el frente libre para el living. El baño de servicio queda bajo el tramo alto, donde hay entre 1,45 y 2,55 m de altura: el inodoro va contra la pared del fondo, bajo los últimos escalones, y el lavamanos adelante, en la franja de altura completa. Los 2,30 m restantes del hueco quedan como placard.</figcaption>
+  <div class="legend">
+    <span><i class="sw wl"></i> Muro a construir</span>
+    <span><i class="sw acc"></i> Puerta o ventana</span>
+    <span><i class="sw dash"></i> Existente o bajo la escalera</span>
+  </div>
+</figure>
+
+<!-- ============================ PLANTA ALTA ============================ -->
+<figure>
+  <div class="fig-head"><span class="num">02</span><h2>Planta alta</h2></div>
+  <svg viewBox="0 0 1000 730" role="img" aria-label="Planta alta sobre la misma huella: dormitorio principal de 11,5 metros cuadrados a la izquierda, baño completo con ducha, inodoro, bidet y lavamanos en el centro, dormitorio secundario de 9,7 metros cuadrados a la derecha, y un hall con el vacío de la escalera contra la medianera del fondo. Las tres ventanas dan al frente, sobre el techo de la cocina existente.">
+    <g transform="translate(90,80)">
+
+      <rect class="floor" x="20" y="20" width="810" height="390"/>
+      <rect class="void" x="330" y="20" width="160" height="100"/>
+
+      <!-- muros exteriores -->
+      <path class="wall" fill-rule="evenodd" d="M0 0 H850 V430 H0 Z M20 20 V410 H830 V20 Z"/>
+
+      <!-- tabiques -->
+      <rect class="wallin" x="320" y="20" width="10" height="390"/>
+      <rect class="wallin" x="570" y="20" width="10" height="390"/>
+      <rect class="wallin" x="330" y="200" width="240" height="10"/>
+
+      <!-- vacio de escalera -->
+      <line class="st-over" x1="438" y1="20" x2="438" y2="120"/>
+      <line class="st-over" x1="464" y1="20" x2="464" y2="120"/>
+      <line class="op" x1="330" y1="120" x2="490" y2="120"/>
+      <line class="arr" x1="465" y1="70" x2="360" y2="70"/>
+      <polygon fill="var(--accent)" points="345,70 363,63 363,77"/>
+      <text class="t-acc" x="410" y="100" text-anchor="middle">BAJA</text>
+      <text class="t-small" x="410" y="48" text-anchor="middle">Vacío + baranda</text>
+
+      <!-- puerta dormitorio principal -->
+      <rect class="gap" x="320" y="240" width="10" height="80"/>
+      <path class="op-thin" d="M325 320 A80 80 0 0 1 245 240"/>
+      <line class="op" x1="325" y1="240" x2="245" y2="240"/>
+
+      <!-- puerta dormitorio 2 -->
+      <rect class="gap" x="570" y="240" width="10" height="80"/>
+      <path class="op-thin" d="M575 320 A80 80 0 0 0 655 240"/>
+      <line class="op" x1="575" y1="240" x2="655" y2="240"/>
+
+      <!-- puerta bano -->
+      <rect class="gap" x="460" y="200" width="80" height="10"/>
+      <path class="op-thin" d="M540 205 A80 80 0 0 0 460 285"/>
+      <line class="op" x1="460" y1="205" x2="460" y2="285"/>
+
+      <!-- dormitorio principal: placard y cama -->
+      <rect class="ghostf" x="30" y="20" width="290" height="60"/>
+      <text class="t-small" x="175" y="56" text-anchor="middle">Placard 2,90 × 0,60</text>
+      <rect class="fx" x="30" y="180" width="200" height="160"/>
+      <line class="fxl" x1="78" y1="180" x2="78" y2="340"/>
+      <rect class="fx" x="30" y="140" width="46" height="36"/>
+      <rect class="fx" x="30" y="344" width="46" height="36"/>
+      <text class="t-small" x="140" y="266" text-anchor="middle">Cama 1,60 × 2,00</text>
+      <text class="t-room" x="175" y="112" text-anchor="middle">DORMITORIO PRINCIPAL</text>
+      <text class="t-sub" x="175" y="133" text-anchor="middle">≈ 11,5 m² · 3,00 × 3,80</text>
+
+      <!-- bano completo -->
+      <rect class="fx" x="330" y="210" width="120" height="90"/>
+      <line class="fxl" x1="330" y1="210" x2="450" y2="300"/>
+      <line class="fxl" x1="450" y1="210" x2="330" y2="300"/>
+      <text class="t-small" x="390" y="330" text-anchor="middle">Ducha 1,20 × 0,90</text>
+      <rect class="fx" x="552" y="226" width="18" height="44"/>
+      <ellipse class="fx" cx="528" cy="248" rx="23" ry="18"/>
+      <ellipse class="fx" cx="528" cy="312" rx="21" ry="16"/>
+      <text class="t-small" x="518" y="286" text-anchor="middle">inodoro</text>
+      <text class="t-small" x="518" y="346" text-anchor="middle">bidet</text>
+      <rect class="fx" x="430" y="362" width="110" height="48"/>
+      <ellipse class="fxl" cx="485" cy="386" rx="28" ry="16"/>
+      <text class="t-room" x="400" y="372" text-anchor="middle" font-size="14">BAÑO</text>
+      <text class="t-sub" x="400" y="392" text-anchor="middle">4,8 m²</text>
+
+      <!-- dormitorio 2 -->
+      <rect class="ghostf" x="580" y="20" width="250" height="60"/>
+      <text class="t-small" x="705" y="56" text-anchor="middle">Placard 2,50 × 0,60</text>
+      <rect class="fx" x="640" y="120" width="190" height="90"/>
+      <line class="fxl" x1="788" y1="120" x2="788" y2="210"/>
+      <text class="t-small" x="710" y="170" text-anchor="middle">Cama 0,90 × 1,90</text>
+      <rect class="fx" x="590" y="300" width="60" height="120"/>
+      <text class="t-small" x="620" y="366" text-anchor="middle" transform="rotate(-90 620 366)">escritorio</text>
+      <text class="t-room" x="710" y="252" text-anchor="middle" font-size="15">DORMITORIO 2</text>
+      <text class="t-sub" x="710" y="273" text-anchor="middle">≈ 9,7 m² · 2,50 × 3,90</text>
+
+      <!-- hall -->
+      <text class="t-room" x="450" y="168" text-anchor="middle" font-size="14">HALL</text>
+
+      <!-- ventanas al frente -->
+      <rect class="gap" x="90" y="410" width="160" height="20"/>
+      <line class="op" x1="90" y1="414" x2="250" y2="414"/>
+      <line class="op" x1="90" y1="426" x2="250" y2="426"/>
+      <line class="op-thin" x1="90" y1="420" x2="250" y2="420"/>
+      <text class="t-acc" x="170" y="462" text-anchor="middle">1,60 × 1,20</text>
+
+      <rect class="gap" x="445" y="410" width="90" height="20"/>
+      <line class="op" x1="445" y1="414" x2="535" y2="414"/>
+      <line class="op" x1="445" y1="426" x2="535" y2="426"/>
+      <line class="op-thin" x1="445" y1="420" x2="535" y2="420"/>
+      <text class="t-acc" x="490" y="462" text-anchor="middle">0,90 × 0,60</text>
+
+      <rect class="gap" x="650" y="410" width="150" height="20"/>
+      <line class="op" x1="650" y1="414" x2="800" y2="414"/>
+      <line class="op" x1="650" y1="426" x2="800" y2="426"/>
+      <line class="op-thin" x1="650" y1="420" x2="800" y2="420"/>
+      <text class="t-acc" x="725" y="462" text-anchor="middle">1,50 × 1,20</text>
+
+      <rect class="ghost" x="470" y="486" width="380" height="54"/>
+      <text class="t-small" x="660" y="518" text-anchor="middle">Techo de la cocina existente</text>
+      <text class="t-small" x="235" y="518" text-anchor="middle">Las tres ventanas miran al patio</text>
+
+      <!-- linderos -->
+      <text class="t-edge" x="425" y="-14" text-anchor="middle">Medianera · vecinos · sin aberturas</text>
+      <text class="t-edge" x="-30" y="215" text-anchor="middle" transform="rotate(-90 -30 215)">Pasillo comunero</text>
+      <text class="t-edge" x="880" y="215" text-anchor="middle" transform="rotate(90 880 215)">Medianera · vecinos</text>
+
+      <!-- cotas -->
+      <line class="dim" x1="0" y1="-48" x2="850" y2="-48"/>
+      <line class="dim" x1="0" y1="-54" x2="0" y2="-42"/>
+      <line class="dim" x1="850" y1="-54" x2="850" y2="-42"/>
+      <rect fill="var(--surface)" x="383" y="-62" width="84" height="18"/>
+      <text class="t-dim" x="425" y="-48" text-anchor="middle" dominant-baseline="middle">8,50</text>
+      <line class="dim" x1="-58" y1="0" x2="-58" y2="430"/>
+      <line class="dim" x1="-64" y1="0" x2="-52" y2="0"/>
+      <line class="dim" x1="-64" y1="430" x2="-52" y2="430"/>
+      <rect fill="var(--surface)" x="-72" y="196" width="28" height="38"/>
+      <text class="t-dim" x="-58" y="215" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 -58 215)">4,30</text>
+
+      <line class="dim" x1="20" y1="585" x2="320" y2="585"/>
+      <line class="dim" x1="20" y1="579" x2="20" y2="591"/>
+      <line class="dim" x1="320" y1="579" x2="320" y2="591"/>
+      <text class="t-dim" x="170" y="578" text-anchor="middle">3,00</text>
+      <line class="dim" x1="330" y1="585" x2="570" y2="585"/>
+      <line class="dim" x1="570" y1="579" x2="570" y2="591"/>
+      <line class="dim" x1="330" y1="579" x2="330" y2="591"/>
+      <text class="t-dim" x="450" y="578" text-anchor="middle">2,40</text>
+      <line class="dim" x1="580" y1="585" x2="830" y2="585"/>
+      <line class="dim" x1="830" y1="579" x2="830" y2="591"/>
+      <line class="dim" x1="580" y1="579" x2="580" y2="591"/>
+      <text class="t-dim" x="705" y="578" text-anchor="middle">2,50</text>
+      <line class="lead" x1="320" y1="430" x2="320" y2="575"/>
+      <line class="lead" x1="580" y1="430" x2="580" y2="575"/>
+    </g>
+  </svg>
+  <figcaption><b>Planta alta.</b> Misma huella que abajo. El baño se apoya contra el frente para tener ventana propia, no sólo extractor, y comparte la columna central con el hall, de modo que toda la plomería de la planta alta queda alineada sobre el baño de servicio de abajo. Las ventanas del baño y del dormitorio 2 dan sobre el techo de la cocina, que es de una sola planta.</figcaption>
+</figure>
+
+<!-- ============================ CORTE ============================ -->
+<figure>
+  <div class="fig-head"><span class="num">03</span><h2>Corte A-A · longitudinal</h2></div>
+  <svg viewBox="0 0 1060 730" role="img" aria-label="Corte longitudinal que muestra las dos plantas: 2,55 metros libres abajo, losa de 20 centímetros, 2,50 metros libres arriba y losa de techo, con 5,45 metros de altura total. La escalera de 16 escalones sube de izquierda a derecha apoyada contra la medianera y el baño de servicio aparece bajo su tramo alto.">
+    <g transform="translate(80,70)">
+
+      <!-- terreno -->
+      <rect class="shade" x="-40" y="545" width="930" height="38"/>
+      <line stroke="var(--wall)" stroke-width="3" x1="-40" y1="545" x2="890" y2="545"/>
+
+      <!-- volumen -->
+      <rect class="floor" x="20" y="20" width="810" height="525"/>
+      <rect class="cut" x="0" y="0" width="20" height="545"/>
+      <rect class="cut" x="830" y="0" width="20" height="545"/>
+      <rect class="cut" x="0" y="0" width="850" height="20"/>
+      <rect class="cut" x="0" y="270" width="850" height="20"/>
+
+      <!-- tabiques planta alta -->
+      <rect class="wallin" x="320" y="20" width="10" height="250"/>
+      <rect class="wallin" x="570" y="20" width="10" height="250"/>
+
+      <!-- escalera -->
+      <polyline class="st" stroke-width="2.4" points="100,545 100,527.8 126,527.8 126,510.6 152,510.6 152,493.4 178,493.4 178,476.2 204,476.2 204,459 230,459 230,441.8 256,441.8 256,424.6 282,424.6 282,407.4 308,407.4 308,390.2 334,390.2 334,373 360,373 360,355.8 386,355.8 386,338.6 412,338.6 412,321.4 438,321.4 438,304.2 464,304.2 464,287 490,287 490,270"/>
+      <line class="st" x1="100" y1="545" x2="490" y2="272"/>
+      <line class="op" x1="490" y1="270" x2="490" y2="170"/>
+      <line class="op" x1="330" y1="270" x2="330" y2="170"/>
+      <line class="op" x1="330" y1="175" x2="490" y2="175"/>
+      <text class="t-acc" x="410" y="160" text-anchor="middle">baranda 1,00 m</text>
+
+      <!-- bano de servicio bajo escalera -->
+      <rect class="wallin" x="326" y="383" width="8" height="162"/>
+      <rect class="wallin" x="486" y="270" width="8" height="275"/>
+      <rect class="fx" x="414" y="492" width="46" height="53"/>
+      <text class="t-small" x="408" y="470" text-anchor="middle">Baño de servicio</text>
+      <text class="t-small" x="408" y="488" text-anchor="middle">libre 1,45 → 2,55 m</text>
+      <text class="t-small" x="212" y="520" text-anchor="middle">Placard</text>
+
+      <!-- rotulos de ambientes -->
+      <text class="t-room" x="165" y="420" text-anchor="middle" font-size="15">LIVING COMEDOR</text>
+      <text class="t-room" x="170" y="150" text-anchor="middle" font-size="15">DORMITORIO PRINCIPAL</text>
+      <text class="t-room" x="705" y="150" text-anchor="middle" font-size="15">DORMITORIO 2</text>
+      <text class="t-room" x="450" y="236" text-anchor="middle" font-size="14">HALL</text>
+
+      <!-- niveles -->
+      <g>
+        <line class="dim" x1="-40" y1="545" x2="20" y2="545"/>
+        <text class="t-level" x="-40" y="538">± 0,00</text>
+        <line class="dim" x1="-40" y1="270" x2="20" y2="270"/>
+        <text class="t-level" x="-40" y="263">+ 2,75</text>
+        <line class="dim" x1="-40" y1="20" x2="20" y2="20"/>
+        <text class="t-level" x="-40" y="13">+ 5,25</text>
+      </g>
+
+      <!-- cotas verticales -->
+      <line class="dim" x1="888" y1="290" x2="888" y2="545"/>
+      <line class="dim" x1="882" y1="545" x2="894" y2="545"/>
+      <line class="dim" x1="882" y1="290" x2="894" y2="290"/>
+      <text class="t-dim" x="888" y="418" text-anchor="middle" transform="rotate(-90 888 418)">2,55 libre</text>
+      <line class="dim" x1="888" y1="20" x2="888" y2="270"/>
+      <line class="dim" x1="882" y1="270" x2="894" y2="270"/>
+      <line class="dim" x1="882" y1="20" x2="894" y2="20"/>
+      <text class="t-dim" x="888" y="145" text-anchor="middle" transform="rotate(-90 888 145)">2,50 libre</text>
+      <line class="dim" x1="-78" y1="0" x2="-78" y2="545"/>
+      <line class="dim" x1="-84" y1="0" x2="-72" y2="0"/>
+      <line class="dim" x1="-84" y1="545" x2="-72" y2="545"/>
+      <text class="t-dim" x="-78" y="272" text-anchor="middle" transform="rotate(-90 -78 272)">5,45 total</text>
+
+      <!-- cota horizontal escalera -->
+      <line class="dim" x1="100" y1="612" x2="490" y2="612"/>
+      <line class="dim" x1="100" y1="606" x2="100" y2="618"/>
+      <line class="dim" x1="490" y1="606" x2="490" y2="618"/>
+      <text class="t-dim" x="295" y="634" text-anchor="middle">3,90 · 15 pedadas de 0,26 + 16 alzadas de 0,172</text>
+    </g>
+  </svg>
+  <figcaption><b>Corte A-A, mirando hacia la medianera del fondo.</b> 2,55 m libres abajo, losa de 20 cm, 2,50 m libres arriba: 5,45 m de altura total, dentro de lo que suele permitir una medianera existente. La escalera cumple la regla de Blondel (2 × 0,172 + 0,26 = 0,604 m), así que se sube cómoda sin estirar el desarrollo.</figcaption>
+</figure>
+
+<!-- ============================ VISTA ============================ -->
+<figure>
+  <div class="fig-head"><span class="num">04</span><h2>Vista desde el patio</h2></div>
+  <svg viewBox="0 0 1000 680" role="img" aria-label="Vista del frente desde el patio: el volumen nuevo de dos plantas y 5,45 metros de alto, con la puerta de entrada y una ventana larga abajo a la izquierda, tres ventanas arriba, y el volumen más bajo de la cocina existente apoyado contra su mitad derecha.">
+    <g transform="translate(90,60)">
+      <rect class="shade" x="-40" y="545" width="930" height="36"/>
+      <line stroke="var(--wall)" stroke-width="3" x1="-40" y1="545" x2="890" y2="545"/>
+
+      <!-- volumen nuevo -->
+      <rect class="floor" x="0" y="0" width="850" height="545" stroke="var(--wall)" stroke-width="3"/>
+      <rect class="cut" x="-10" y="-14" width="870" height="14"/>
+      <line class="dim" x1="0" y1="270" x2="850" y2="270" stroke-dasharray="8 7"/>
+
+      <!-- cocina existente -->
+      <rect class="ghostf" x="470" y="265" width="380" height="280"/>
+      <text class="t-small" x="660" y="430" text-anchor="middle">COCINA EXISTENTE</text>
+      <text class="t-small" x="660" y="450" text-anchor="middle">techo a 2,80 m</text>
+
+      <!-- planta baja -->
+      <rect class="op" fill="var(--accent-soft)" x="60" y="340" width="90" height="205"/>
+      <line class="op-thin" x1="60" y1="378" x2="150" y2="378"/>
+      <text class="t-acc" x="105" y="574" text-anchor="middle">entrada</text>
+      <rect class="op" fill="var(--accent-soft)" x="210" y="305" width="240" height="150"/>
+      <line class="op-thin" x1="330" y1="305" x2="330" y2="455"/>
+      <text class="t-acc" x="330" y="574" text-anchor="middle">ventana del living</text>
+
+      <!-- planta alta -->
+      <rect class="op" fill="var(--accent-soft)" x="90" y="50" width="160" height="120"/>
+      <line class="op-thin" x1="170" y1="50" x2="170" y2="170"/>
+      <text class="t-small" x="170" y="198" text-anchor="middle">dorm. principal</text>
+      <rect class="op" fill="var(--accent-soft)" x="445" y="80" width="90" height="60"/>
+      <text class="t-small" x="490" y="168" text-anchor="middle">baño</text>
+      <rect class="op" fill="var(--accent-soft)" x="650" y="50" width="150" height="120"/>
+      <line class="op-thin" x1="725" y1="50" x2="725" y2="170"/>
+      <text class="t-small" x="725" y="198" text-anchor="middle">dorm. 2</text>
+
+      <!-- cotas -->
+      <line class="dim" x1="-58" y1="0" x2="-58" y2="545"/>
+      <line class="dim" x1="-64" y1="0" x2="-52" y2="0"/>
+      <line class="dim" x1="-64" y1="545" x2="-52" y2="545"/>
+      <text class="t-dim" x="-58" y="272" text-anchor="middle" transform="rotate(-90 -58 272)">5,45</text>
+      <line class="dim" x1="0" y1="-42" x2="850" y2="-42"/>
+      <line class="dim" x1="0" y1="-48" x2="0" y2="-36"/>
+      <line class="dim" x1="850" y1="-48" x2="850" y2="-36"/>
+      <rect fill="var(--surface)" x="383" y="-56" width="84" height="18"/>
+      <text class="t-dim" x="425" y="-42" text-anchor="middle" dominant-baseline="middle">8,50</text>
+      <line class="dim" x1="888" y1="265" x2="888" y2="545"/>
+      <line class="dim" x1="882" y1="265" x2="894" y2="265"/>
+      <line class="dim" x1="882" y1="545" x2="894" y2="545"/>
+      <text class="t-dim" x="888" y="405" text-anchor="middle" transform="rotate(-90 888 405)">2,80</text>
+    </g>
+  </svg>
+  <figcaption><b>Frente hacia el patio.</b> Es la única cara con aberturas: el fondo y el lateral derecho son medianeras y el izquierdo da al pasillo comunero. Por eso el living se lleva una ventana de 2,40 m y los tres ambientes de arriba abren al mismo lado.</figcaption>
+</figure>
+
+<!-- ============================ SUPERFICIES ============================ -->
+<section>
+  <table>
+    <caption>Superficies</caption>
+    <thead><tr><th>Ambiente</th><th>Medidas</th><th class="n">m²</th></tr></thead>
+    <tbody>
+      <tr><td>Living comedor</td><td>planta libre</td><td class="n">26,0</td></tr>
+      <tr><td>Baño de servicio</td><td>1,60 × 1,70</td><td class="n">2,7</td></tr>
+      <tr><td>Placard bajo escalera</td><td>2,30 × 1,00</td><td class="n">2,3</td></tr>
+      <tr class="sum"><td>Planta baja · cubierta</td><td>8,50 × 4,30</td><td class="n">36,6</td></tr>
+      <tr><td>Dormitorio principal</td><td>3,00 × 3,80</td><td class="n">11,5</td></tr>
+      <tr><td>Dormitorio 2</td><td>2,50 × 3,90</td><td class="n">9,7</td></tr>
+      <tr><td>Baño completo</td><td>2,40 × 2,00</td><td class="n">4,8</td></tr>
+      <tr><td>Hall y descanso</td><td>—</td><td class="n">2,7</td></tr>
+      <tr class="sum"><td>Planta alta · cubierta</td><td>8,50 × 4,30</td><td class="n">36,6</td></tr>
+      <tr class="sum"><td>Total a construir</td><td>dos plantas</td><td class="n">73,1</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Cómo resuelve cada cosa que pediste</h2>
+  <ul>
+    <li><b>Living comedor abajo, cocina aparte.</b> La cocina existente queda tal cual; un vano de 1,60 m en la pared que hoy comparten las deja integradas sin pasar por el patio. Si preferís cerrarla, en ese mismo vano entra una puerta doble.</li>
+    <li><b>Baño de servicio bajo la escalera.</b> Inodoro contra la medianera, bajo los escalones 12 a 16, donde quedan más de 2,00 m de altura; lavamanos adelante, en la franja de altura completa, junto a la puerta. Al ser interior necesita extractor con conducto hasta el techo.</li>
+    <li><b>Arriba, la misma superficie.</b> Dormitorio principal con placard de 2,90 m, dormitorio para el chico con placard y lugar de escritorio, y baño completo con ducha, inodoro, bidet y lavamanos, con ventana propia al frente.</li>
+    <li><b>Plomería alineada.</b> El baño de arriba cae justo sobre el de servicio y sobre la cocina: un solo montante de desagüe y agua para toda la casa, que es lo que más abarata la obra.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Notas de obra</h2>
+  <ul>
+    <li><b>Lo que se saca:</b> la media sombra, la estructura de hierro que la sostiene y el techo de chapa del garaje. Las medianeras de bloque que se ven en las fotos quedan, pero hay que verificar si aguantan la losa o si el dúplex necesita estructura independiente apoyada contra ellas.</li>
+    <li><b>Estructura:</b> lo más probable es columnas y vigas de hormigón con losa alivianada de viguetas, apoyadas en fundaciones propias y no en la medianera del vecino.</li>
+    <li><b>Entrepiso:</b> 20 cm de losa. Si el presupuesto aprieta, un entrepiso de perfilería y madera sale menos, pero transmite más ruido entre el living y los dormitorios.</li>
+    <li><b>Luz natural:</b> el fondo y el lateral derecho son medianeras, así que no se pueden abrir ventanas ahí. Todo entra por el frente. Si el living queda oscuro al fondo, la solución es una claraboya sobre el hueco de la escalera, que ilumina las dos plantas de una vez.</li>
+    <li><b>Lo que se pierde:</b> el lugar donde hoy entra el auto. Conviene decidirlo antes de empezar.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="note"><strong>Esto es un bosquejo, no un plano de obra.</strong> Las medidas salen de tu croquis y de las fotos, no de un relevamiento. Antes de comprar materiales hace falta que un arquitecto o maestro mayor de obra mida el terreno, verifique el estado de las medianeras y calcule la estructura, y que el municipio apruebe el permiso: en casi todos los municipios, levantar una segunda planta sobre una medianera necesita plano aprobado y profesional matriculado. Llevale estos dibujos: le ahorran la mitad de la primera reunión.</div>
+</section>
+
+<footer>
+  Dibujos a escala sobre una huella de 8,50 × 4,30 m. Cotas en metros. Diciembre de 2026.
+</footer>
+
+</div>
+</body>
+</html>
