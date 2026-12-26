@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tres variantes de escalera y deck</title>
+<meta name="claude:search" content="Tres variantes esquemáticas de planta alta para un dúplex de 8,50 por 4,30 metros con un deck futuro sobre el techo de la cocina. Compara poner la escalera adentro sin tocar la cocina, avanzar dos metros sobre el techo de la cocina, o llevar la escalera al patio. Cada variante se dibuja como diagrama de bloques con superficies y el recorrido hasta el deck, más una tabla comparativa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Fichas tecnicas en una columna; cada plano es una figura a sangre con su pie. */
+:root{
+  color-scheme: light;
+  --paper:#eceff2; --surface:#ffffff; --ink:#16202b; --muted:#5d6b79;
+  --line:#c6cfd8; --rule:#dde3e9; --accent:#0d6b7b; --accent-soft:#dceaed;
+  --new:#b8512a; --floor:#ffffff; --void:#e4e9ee; --wall:#16202b;
+  --wall-in:#3b4b5a; --shade:#f1f4f6;
+  --display:'Archivo','Helvetica Neue',Arial,sans-serif;
+  --body:'IBM Plex Sans',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --paper:#0e141a; --surface:#161e26; --ink:#e4ebf1; --muted:#92a1b0;
+    --line:#35434f; --rule:#243039; --accent:#4fb6c7; --accent-soft:#113038;
+    --new:#e08a5e; --floor:#1b242d; --void:#111920; --wall:#b7c5d1;
+    --wall-in:#7d8e9d; --shade:#121a21;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --paper:#0e141a; --surface:#161e26; --ink:#e4ebf1; --muted:#92a1b0;
+  --line:#35434f; --rule:#243039; --accent:#4fb6c7; --accent-soft:#113038;
+  --new:#e08a5e; --floor:#1b242d; --void:#111920; --wall:#b7c5d1;
+  --wall-in:#7d8e9d; --shade:#121a21;
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--body); font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased}
+.wrap{max-width:1020px; margin:0 auto; padding:28px 18px 70px}
+header.top{border-bottom:2px solid var(--ink); padding-bottom:18px; margin-bottom:26px}
+.eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); margin:0 0 6px}
+h1{font-family:var(--display); font-weight:700; font-size:clamp(28px,5vw,40px); line-height:1.08; margin:0 0 10px; text-wrap:balance}
+.lede{color:var(--muted); max-width:66ch; margin:0}
+h2{font-family:var(--display); font-weight:600; font-size:22px; margin:0 0 4px; text-wrap:balance}
+p{margin:0 0 12px}
+section{margin:0 0 30px}
+figure{margin:0 0 30px; background:var(--surface); border:1px solid var(--rule); border-radius:4px; padding:18px 16px 14px; overflow-x:auto}
+figure svg{display:block; width:100%; min-width:560px; max-width:100%; height:auto}
+figcaption{margin-top:12px; padding-top:10px; border-top:1px solid var(--rule); color:var(--muted); font-size:14px}
+figcaption b{color:var(--ink); font-weight:600}
+.fig-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; margin-bottom:8px}
+.fig-head .num{font-family:var(--mono); font-size:12px; color:var(--accent); border:1px solid var(--accent); border-radius:2px; padding:1px 6px}
+.cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:12px}
+.card{background:var(--surface); border:1px solid var(--rule); border-radius:4px; padding:14px 15px}
+.card .k{font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+.card .v{font-family:var(--display); font-weight:700; font-size:26px; font-variant-numeric:tabular-nums; margin:2px 0 1px}
+.card .n{font-size:13.5px; color:var(--muted)}
+table{width:100%; border-collapse:collapse; background:var(--surface); border:1px solid var(--rule); border-radius:4px; font-size:15px}
+caption{text-align:left; font-family:var(--display); font-weight:600; font-size:16px; padding:0 0 8px}
+th,td{text-align:left; padding:9px 13px; border-bottom:1px solid var(--rule); vertical-align:top}
+th{font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:500}
+td.n{text-align:right; font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+tr.sum td{background:var(--shade); font-weight:600}
+.ok{color:var(--accent); font-weight:600}
+.tight{color:var(--new); font-weight:600}
+ul{margin:0 0 12px; padding-left:20px}
+li{margin-bottom:7px}
+li::marker{color:var(--accent)}
+.note{border-left:3px solid var(--new); background:var(--surface); padding:13px 16px; border-radius:0 4px 4px 0; font-size:15px; margin-bottom:14px}
+.note strong{color:var(--new)}
+.legend{display:flex; flex-wrap:wrap; gap:14px 22px; font-size:13px; color:var(--muted); margin-top:10px}
+.legend span{display:flex; align-items:center; gap:7px}
+.sw{width:22px; height:0; border-top:3px solid currentColor; display:inline-block}
+.sw.acc{color:var(--accent)}
+.sw.wl{border-top-width:7px; color:var(--wall)}
+.sw.dash{border-top-style:dashed; border-top-width:2px; color:var(--muted)}
+footer{border-top:1px solid var(--rule); padding-top:16px; color:var(--muted); font-size:13.5px}
+.wall{fill:var(--wall)} .wallin{fill:var(--wall-in)} .floor{fill:var(--floor)}
+.void{fill:var(--void)} .shade{fill:var(--shade)} .cut{fill:var(--wall)} .gap{fill:var(--floor)}
+.op{fill:none; stroke:var(--accent); stroke-width:2.2; stroke-linecap:round}
+.op-thin{fill:none; stroke:var(--accent); stroke-width:1.5}
+.fx{fill:var(--floor); stroke:var(--line); stroke-width:1.8; stroke-linejoin:round}
+.fxl{fill:none; stroke:var(--line); stroke-width:1.8}
+.st{fill:none; stroke:var(--line); stroke-width:1.6}
+.st-over{fill:none; stroke:var(--line); stroke-width:1.2; stroke-dasharray:6 5; opacity:.8}
+.ghost{fill:none; stroke:var(--muted); stroke-width:1.4; stroke-dasharray:8 6; opacity:.75}
+.ghostf{fill:var(--shade); stroke:var(--muted); stroke-width:1.4; stroke-dasharray:8 6; opacity:.9}
+.dim{fill:none; stroke:var(--muted); stroke-width:1.1}
+.lead{fill:none; stroke:var(--muted); stroke-width:1; stroke-dasharray:4 4}
+.arr{fill:none; stroke:var(--accent); stroke-width:1.8}
+text{font-family:var(--body)}
+.t-room{fill:var(--ink); font-family:var(--display); font-weight:600; font-size:13px; letter-spacing:.07em}
+.t-sub{fill:var(--muted); font-family:var(--mono); font-size:11px}
+.t-small{fill:var(--muted); font-family:var(--body); font-size:11px}
+.t-dim{fill:var(--muted); font-family:var(--mono); font-size:11.5px}
+.t-edge{fill:var(--muted); font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase}
+.t-acc{fill:var(--accent); font-family:var(--mono); font-size:11px; letter-spacing:.04em}
+.t-new{fill:var(--new); font-family:var(--mono); font-size:11px}
+.t-level{fill:var(--accent); font-family:var(--mono); font-size:11.5px}
+.rm{fill:var(--shade); stroke:var(--line); stroke-width:1.6}
+.rm-main{fill:var(--accent-soft); stroke:var(--accent); stroke-width:1.8}
+.circ{fill:var(--surface); stroke:var(--accent); stroke-width:1.6}
+.stairblk{fill:var(--void); stroke:var(--line); stroke-width:1.6}
+.deckblk{fill:none; stroke:var(--new); stroke-width:2; stroke-dasharray:11 7}
+.outline{fill:none; stroke:var(--wall); stroke-width:3.5}
+.path{fill:none; stroke:var(--new); stroke-width:3.5; stroke-dasharray:9 7; stroke-linecap:round}
+.t-blk{fill:var(--ink); font-family:var(--display); font-weight:600; font-size:14px; letter-spacing:.05em}
+.t-m2{fill:var(--muted); font-family:var(--mono); font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow">Bocetos previos · elegí uno y lo dibujo completo</p>
+  <h1>Tres variantes de escalera y deck</h1>
+  <p class="lede">Lo que pedís cambia el proyecto de raíz: si la escalera va del lado derecho y hay que salir al deck sin cruzar el baño ni un dormitorio, el hall tiene que llegar hasta la pared del frente. Eso se come superficie y la planta alta tiene sólo 31,6 m² libres. Estas son las tres salidas reales, con los números de cada una.</p>
+</header>
+
+<section>
+  <div class="note"><strong>El dato que ordena todo:</strong> el techo de la cocina está a 2,80 m y el piso de la planta alta a 2,75 m. Prácticamente al mismo nivel. Conviene fijar el piso nuevo a 2,85 m para salir al deck sin escalón, y eso hay que decidirlo antes de armar el encofrado del entrepiso, no después.</div>
+</section>
+
+<figure>
+  <div class="fig-head"><span class="num">A</span><h2>Escalera adentro, sin tocar la cocina</h2></div>
+  <svg viewBox="0 0 980 930" role="img" aria-label="Variante A: planta alta esquemática. La escalera ocupa la mitad derecha de la pared del fondo. Un hall angosto baja desde la escalera hasta la pared del frente y termina en la puerta al deck. A la izquierda, baño y dormitorio secundario; a la derecha, el dormitorio principal. El deck ocupa todo el techo de la cocina, 17,6 metros cuadrados.">
+    <g transform="translate(70,60)">
+      <rect class="shade" x="-40" y="430" width="420" height="375"/>
+      <text class="t-small" x="170" y="625" text-anchor="middle">Patio</text>
+      <rect class="deckblk" x="380" y="430" width="470" height="375"/>
+      <text class="t-blk" x="615" y="605" text-anchor="middle" fill="var(--new)">DECK</text>
+      <text class="t-m2" x="615" y="626" text-anchor="middle">17,6 m² · 4,70 × 3,75</text>
+      <text class="t-small" x="615" y="650" text-anchor="middle">sobre el techo de la cocina, entero</text>
+
+      <rect class="stairblk" x="440" y="20" width="390" height="100"/>
+      <line class="st" x1="470" y1="20" x2="470" y2="120"/><line class="st" x1="500" y1="20" x2="500" y2="120"/>
+      <line class="st" x1="530" y1="20" x2="530" y2="120"/><line class="st" x1="560" y1="20" x2="560" y2="120"/>
+      <line class="st" x1="590" y1="20" x2="590" y2="120"/><line class="st" x1="620" y1="20" x2="620" y2="120"/>
+      <text class="t-blk" x="680" y="66" text-anchor="middle" font-size="13">ESCALERA + VACÍO</text>
+      <text class="t-m2" x="680" y="85" text-anchor="middle">pegada a la medianera ciega</text>
+
+      <rect class="rm" x="20" y="20" width="370" height="130"/>
+      <text class="t-blk" x="205" y="80" text-anchor="middle">BAÑO</text>
+      <text class="t-m2" x="205" y="100" text-anchor="middle">4,8 m² · 3,70 × 1,30</text>
+      <text class="t-new" x="205" y="122" text-anchor="middle" font-size="12">en línea: sólo 0,60 de circulación</text>
+
+      <rect class="rm" x="20" y="160" width="370" height="250"/>
+      <text class="t-blk" x="205" y="275" text-anchor="middle">DORMITORIO 2</text>
+      <text class="t-m2" x="205" y="295" text-anchor="middle">9,2 m² · 3,70 × 2,50</text>
+      <text class="t-small" x="205" y="317" text-anchor="middle">ventana al frente + al pasillo</text>
+
+      <rect class="rm-main" x="500" y="130" width="330" height="280"/>
+      <text class="t-blk" x="665" y="258" text-anchor="middle">DORMITORIO PRINCIPAL</text>
+      <text class="t-m2" x="665" y="278" text-anchor="middle">10,2 m² · 3,30 × 2,80 + nicho</text>
+      <text class="t-small" x="665" y="300" text-anchor="middle">ventana al frente, sobre el deck</text>
+
+      <rect class="circ" x="400" y="130" width="90" height="280"/>
+      <text class="t-m2" x="470" y="280" text-anchor="middle" transform="rotate(-90 470 280)">HALL 0,90</text>
+
+      <path class="path" d="M600 70 L445 70 L445 400 L445 470"/>
+      <polygon fill="var(--new)" points="445,492 436,468 454,468"/>
+      <text class="t-new" x="476" y="446">puerta al deck</text>
+
+      <rect class="outline" x="0" y="0" width="850" height="430"/>
+      <text class="t-edge" x="425" y="-14" text-anchor="middle">Medianera · ciego</text>
+      <text class="t-edge" x="-26" y="215" text-anchor="middle" transform="rotate(-90 -26 215)">Pasillo comunero</text>
+      <text class="t-edge" x="876" y="215" text-anchor="middle" transform="rotate(90 876 215)">Medianera · ciego</text>
+      <text class="t-dim" x="425" y="865" text-anchor="middle">Planta alta · 8,50 × 4,30 · 36,6 m² cubiertos</text>
+    </g>
+  </svg>
+  <figcaption><b>Lo bueno:</b> no se toca la cocina, el deck queda entero con 17,6 m² y salís a él desde el hall sin cruzar nada. <b>Lo malo:</b> el baño queda de 1,30 m de profundidad, todos los artefactos en una sola pared y 0,60 m para pasar. Es un baño de pasillo. Y el dormitorio 2 queda en 9,2 m², justo en el mínimo.</figcaption>
+</figure>
+
+<figure>
+  <div class="fig-head"><span class="num">B</span><h2>Avanzando 2,00 m sobre el techo de la cocina</h2></div>
+  <svg viewBox="0 0 980 930" role="img" aria-label="Variante B: la planta alta avanza dos metros sobre el techo de la cocina. En ese avance van el baño y un estar que abre al deck. En el volumen principal quedan el dormitorio principal de 14,4 metros cuadrados a la izquierda y el dormitorio 2 de 10,2 a la derecha. El deck se reduce a 8,2 metros cuadrados.">
+    <g transform="translate(70,60)">
+      <rect class="shade" x="-40" y="430" width="420" height="375"/>
+      <text class="t-small" x="170" y="625" text-anchor="middle">Patio</text>
+
+      <rect class="rm" x="380" y="430" width="470" height="200" stroke="var(--new)"/>
+      <line class="wallin" x1="615" y1="430" x2="615" y2="630" stroke="var(--wall)" stroke-width="2"/>
+      <text class="t-blk" x="470" y="512" text-anchor="middle" font-size="13">ESTAR / SALIDA</text>
+      <text class="t-m2" x="470" y="532" text-anchor="middle">4,6 m²</text>
+      <text class="t-blk" x="733" y="512" text-anchor="middle" font-size="13">BAÑO</text>
+      <text class="t-m2" x="733" y="532" text-anchor="middle">4,6 m² · 2,30 × 2,00</text>
+      <text class="t-new" x="733" y="554" text-anchor="middle" font-size="12">bien proporcionado</text>
+      <line class="lead" x1="200" y1="478" x2="376" y2="478"/>
+      <text class="t-new" x="196" y="474" text-anchor="end" font-size="12">avance de 2,00 m · 9,4 m² nuevos</text>
+
+      <rect class="deckblk" x="380" y="630" width="470" height="175"/>
+      <text class="t-blk" x="615" y="712" text-anchor="middle" fill="var(--new)">DECK</text>
+      <text class="t-m2" x="615" y="733" text-anchor="middle">8,2 m² · 4,70 × 1,75</text>
+
+      <rect class="stairblk" x="440" y="20" width="390" height="100"/>
+      <line class="st" x1="470" y1="20" x2="470" y2="120"/><line class="st" x1="500" y1="20" x2="500" y2="120"/>
+      <line class="st" x1="530" y1="20" x2="530" y2="120"/><line class="st" x1="560" y1="20" x2="560" y2="120"/>
+      <line class="st" x1="590" y1="20" x2="590" y2="120"/><line class="st" x1="620" y1="20" x2="620" y2="120"/>
+      <text class="t-blk" x="680" y="66" text-anchor="middle" font-size="13">ESCALERA + VACÍO</text>
+      <text class="t-m2" x="680" y="85" text-anchor="middle">pegada a la medianera ciega</text>
+
+      <rect class="rm-main" x="20" y="20" width="370" height="390"/>
+      <text class="t-blk" x="205" y="200" text-anchor="middle">DORMITORIO PRINCIPAL</text>
+      <text class="t-m2" x="205" y="220" text-anchor="middle">14,4 m² · 3,70 × 3,90</text>
+      <text class="t-small" x="205" y="242" text-anchor="middle">entra vestidor o escritorio</text>
+      <text class="t-small" x="205" y="262" text-anchor="middle">ventana al frente + al pasillo</text>
+
+      <rect class="rm" x="500" y="130" width="330" height="280"/>
+      <text class="t-blk" x="665" y="258" text-anchor="middle">DORMITORIO 2</text>
+      <text class="t-m2" x="665" y="278" text-anchor="middle">10,2 m² · 3,30 × 2,80 + nicho</text>
+
+      <rect class="circ" x="400" y="130" width="90" height="300"/>
+      <text class="t-m2" x="470" y="285" text-anchor="middle" transform="rotate(-90 470 285)">HALL 0,90</text>
+
+      <path class="path" d="M600 70 L445 70 L445 470 L560 470 L560 600"/>
+      <polygon fill="var(--new)" points="560,622 551,598 569,598"/>
+
+      <rect class="outline" x="0" y="0" width="850" height="430"/>
+      <text class="t-edge" x="425" y="-14" text-anchor="middle">Medianera · ciego</text>
+      <text class="t-edge" x="-26" y="215" text-anchor="middle" transform="rotate(-90 -26 215)">Pasillo comunero</text>
+      <text class="t-edge" x="876" y="215" text-anchor="middle" transform="rotate(90 876 215)">Medianera · ciego</text>
+      <text class="t-dim" x="425" y="865" text-anchor="middle">Planta alta · 46,0 m² cubiertos</text>
+    </g>
+  </svg>
+  <figcaption><b>Lo bueno:</b> todo entra holgado. El baño queda cuadrado de verdad, el principal pasa a 14,4 m² y aparece un estar que da directo al deck: salís de la escalera, cruzás el hall y estás afuera. <b>Lo malo:</b> el deck baja a 8,2 m² y hay que estructurar sobre la cocina — vigas nuevas o columnas, y rehacer esos 2 m de techo como losa. Es el ítem más caro de las tres variantes.</figcaption>
+</figure>
+
+<figure>
+  <div class="fig-head"><span class="num">C</span><h2>Escalera afuera, subiendo al deck</h2></div>
+  <svg viewBox="0 0 980 930" role="img" aria-label="Variante C: la escalera va en el patio y sube hasta el deck, que hace de descanso. Desde el deck se entra a la planta alta. Sin escalera adentro, la planta alta queda libre: dormitorio principal de 12,1 metros cuadrados, dormitorio 2 de 10,1, baño de 4,6 y un hall chico.">
+    <g transform="translate(70,60)">
+      <rect class="shade" x="-40" y="430" width="420" height="375"/>
+      <text class="t-small" x="140" y="760" text-anchor="middle">Patio</text>
+
+      <rect class="deckblk" x="380" y="430" width="470" height="375"/>
+      <text class="t-blk" x="660" y="600" text-anchor="middle" fill="var(--new)">DECK</text>
+      <text class="t-m2" x="660" y="621" text-anchor="middle">≈ 14 m² útiles</text>
+      <text class="t-small" x="660" y="643" text-anchor="middle">hace de descanso de la escalera</text>
+
+      <rect class="stairblk" x="250" y="500" width="110" height="290"/>
+      <line class="st" x1="250" y1="530" x2="360" y2="530"/><line class="st" x1="250" y1="560" x2="360" y2="560"/>
+      <line class="st" x1="250" y1="590" x2="360" y2="590"/><line class="st" x1="250" y1="620" x2="360" y2="620"/>
+      <line class="st" x1="250" y1="650" x2="360" y2="650"/><line class="st" x1="250" y1="680" x2="360" y2="680"/>
+      <line class="st" x1="250" y1="710" x2="360" y2="710"/><line class="st" x1="250" y1="740" x2="360" y2="740"/>
+      <text class="t-m2" x="305" y="645" text-anchor="middle" transform="rotate(-90 305 645)">ESCALERA EXTERIOR</text>
+
+      <rect class="rm-main" x="20" y="20" width="310" height="390"/>
+      <text class="t-blk" x="175" y="195" text-anchor="middle">DORMITORIO PRINCIPAL</text>
+      <text class="t-m2" x="175" y="215" text-anchor="middle">12,1 m² · 3,10 × 3,90</text>
+      <text class="t-small" x="175" y="237" text-anchor="middle">ventana al frente + al pasillo</text>
+
+      <rect class="rm" x="570" y="20" width="260" height="390"/>
+      <text class="t-blk" x="700" y="195" text-anchor="middle">DORMITORIO 2</text>
+      <text class="t-m2" x="700" y="215" text-anchor="middle">10,1 m² · 2,60 × 3,90</text>
+
+      <rect class="rm" x="340" y="20" width="220" height="250"/>
+      <text class="t-blk" x="450" y="130" text-anchor="middle">BAÑO</text>
+      <text class="t-m2" x="450" y="150" text-anchor="middle">4,6 m² · 1,90 × 2,40</text>
+
+      <rect class="circ" x="340" y="280" width="220" height="130"/>
+      <text class="t-m2" x="450" y="350" text-anchor="middle">HALL 2,7 m²</text>
+
+      <path class="path" d="M305 780 L305 520 L420 470 L450 440"/>
+      <polygon fill="var(--new)" points="450,418 437,440 459,443"/>
+      <text class="t-new" x="500" y="470">se entra desde el deck</text>
+
+      <rect class="outline" x="0" y="0" width="850" height="430"/>
+      <text class="t-edge" x="425" y="-14" text-anchor="middle">Medianera · ciego</text>
+      <text class="t-edge" x="-26" y="215" text-anchor="middle" transform="rotate(-90 -26 215)">Pasillo comunero</text>
+      <text class="t-edge" x="876" y="215" text-anchor="middle" transform="rotate(90 876 215)">Medianera · ciego</text>
+      <text class="t-dim" x="425" y="865" text-anchor="middle">Planta alta · 36,6 m² cubiertos, sin vacío</text>
+    </g>
+  </svg>
+  <figcaption><b>Lo bueno:</b> es la más eficiente de las tres por lejos. Sin escalera adentro no hay vacío que comer superficie, y abajo el living comedor pasa de 27 a 29,5 m². Los tres ambientes de arriba quedan holgados y la planta alta queda independiente, que sirve si algún día la querés alquilar. <b>Lo malo:</b> para ir a dormir salís al patio. Se puede techar el tramo de escalera, pero en invierno o con lluvia se nota, y con chicos chicos es un tema.</figcaption>
+</figure>
+
+<section>
+  <table>
+    <caption>Las tres, lado a lado</caption>
+    <thead><tr><th>&nbsp;</th><th class="n">A · sin tocar la cocina</th><th class="n">B · avance de 2,00 m</th><th class="n">C · escalera afuera</th></tr></thead>
+    <tbody>
+      <tr><td>Dormitorio principal</td><td class="n">10,2 m²</td><td class="n">14,4 m²</td><td class="n">12,1 m²</td></tr>
+      <tr><td>Dormitorio 2</td><td class="n">9,2 m²</td><td class="n">10,2 m²</td><td class="n">10,1 m²</td></tr>
+      <tr><td>Baño</td><td class="n">4,8 m² pero 1,30 de fondo</td><td class="n">4,6 m² cuadrado</td><td class="n">4,6 m² cuadrado</td></tr>
+      <tr><td>Estar o paso al deck</td><td class="n">el hall</td><td class="n">4,6 m² propio</td><td class="n">el deck mismo</td></tr>
+      <tr><td>Deck</td><td class="n">17,6 m²</td><td class="n">8,2 m²</td><td class="n">≈ 14 m²</td></tr>
+      <tr><td>Living comedor abajo</td><td class="n">27,0 m²</td><td class="n">27,0 m²</td><td class="n">29,5 m²</td></tr>
+      <tr><td>Se sale al deck sin cruzar nada</td><td class="n ok">sí</td><td class="n ok">sí</td><td class="n ok">sí</td></tr>
+      <tr><td>Hay que estructurar sobre la cocina</td><td class="n ok">no</td><td class="n tight">sí</td><td class="n ok">no</td></tr>
+      <tr><td>Se sale al patio para subir</td><td class="n ok">no</td><td class="n ok">no</td><td class="n tight">sí</td></tr>
+      <tr><td>Planta alta independiente</td><td class="n">no</td><td class="n">no</td><td class="n ok">sí</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Sobre pasarnos a la parte de la cocina</h2>
+  <p>Se puede, y es lo que destraba la planta alta. Pero conviene saber qué implica antes de decidirlo:</p>
+  <ul>
+    <li><b>La cocina de hoy no está preparada para recibir un piso encima.</b> Su techo es de losa liviana o de chapa, dimensionado para cubrir, no para cargar gente, muebles y tabiques. Hay que resolverlo de una de dos maneras: vigas nuevas que crucen de medianera a medianera salvando los 4,70 m, apoyadas en columnas propias al costado de la cocina, o rehacer ese tramo de techo directamente como losa con sus propias columnas. En los dos casos se trabaja por encima de una cocina en uso.</li>
+    <li><b>Conviene avanzar lo menos posible.</b> Con 2,00 m ya entra el baño y el estar, que es lo que falta. Avanzar más no agrega nada que necesites y te come el deck, que es justamente lo que querés tener.</li>
+    <li><b>No tapes las ventanas de la cocina.</b> El avance va por el fondo de la cocina, contra el dúplex. La pared de la cocina que da al patio queda libre.</li>
+    <li><b>Si avanzás, hacelo ahora o nunca.</b> Las columnas y las fundaciones del avance tienen que entrar en el mismo cálculo que las del dúplex. Agregarlo dentro de tres años cuesta el doble y obliga a romper lo hecho.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Lo que no cambia en ninguna de las tres</h2>
+  <ul>
+    <li><b>Abajo:</b> living comedor con la cocina existente integrada por un vano ancho, y el toilette de servicio. En A y B el toilette va bajo la escalera, con lavamanos e inodoro. En C puede ir en cualquier lado y con altura completa.</li>
+    <li><b>El fondo derecho del living sigue sin pared propia para abrir.</b> Medianera arriba, medianera a la derecha, cocina adelante. Eso no lo arregla ninguna de las tres: se resuelve con el vano ancho a la cocina, o con un patio de luz si querés luz natural de verdad ahí.</li>
+    <li><b>La ventana al pasillo comunero</b> va con antepecho alto y vidrio translúcido en planta baja; arriba no hace falta.</li>
+    <li><b>El deck necesita baranda de 1,10 m</b> y desagüe propio, no puede tirar el agua al patio del vecino.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="note"><strong>Mi lectura, si te sirve:</strong> si el deck te importa de verdad como lugar para estar, la A te lo deja entero pero te deja un baño de pasillo, y eso lo vas a sufrir todos los días más de lo que vas a disfrutar los 9 m² de más de deck. Entre B y C: la B si querés todo bajo techo y el presupuesto aguanta la estructura sobre la cocina; la C si te banca salir al patio para subir, porque es la que mejor aprovecha cada metro y la única que te deja la planta alta independiente.</div>
+</section>
+
+<footer>
+  Bocetos esquemáticos, sin escala fina ni artefactos dibujados. Decime cuál seguimos y lo paso a plantas, corte y vista como el anteproyecto anterior.
+</footer>
+
+</div>
+</body>
+</html>
