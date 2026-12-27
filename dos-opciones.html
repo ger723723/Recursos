@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tus dos opciones, desarrolladas</title>
+<meta name="claude:search" content="Desarrollo de las dos opciones dibujadas a mano para la planta alta de un duplex de 8,50 por 4,30 metros. Opcion 1: voladizo de 1,60 sobre el patio, deck entero sobre la cocina, dos dormitorios y un bano. Opcion 2: banda de dos metros en todo el frente mas deck corrido de 15 metros cuadrados, rebatible sobre el patio, con dos dormitorios grandes, bano general y bano en suite y galeria cubierta en la entrada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Fichas tecnicas en una columna; cada plano es una figura a sangre con su pie. */
+:root{
+  color-scheme: light;
+  --paper:#eceff2; --surface:#ffffff; --ink:#16202b; --muted:#5d6b79;
+  --line:#c6cfd8; --rule:#dde3e9; --accent:#0d6b7b; --accent-soft:#dceaed;
+  --new:#b8512a; --floor:#ffffff; --void:#e4e9ee; --wall:#16202b;
+  --wall-in:#3b4b5a; --shade:#f1f4f6;
+  --display:'Archivo','Helvetica Neue',Arial,sans-serif;
+  --body:'IBM Plex Sans',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --paper:#0e141a; --surface:#161e26; --ink:#e4ebf1; --muted:#92a1b0;
+    --line:#35434f; --rule:#243039; --accent:#4fb6c7; --accent-soft:#113038;
+    --new:#e08a5e; --floor:#1b242d; --void:#111920; --wall:#b7c5d1;
+    --wall-in:#7d8e9d; --shade:#121a21;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --paper:#0e141a; --surface:#161e26; --ink:#e4ebf1; --muted:#92a1b0;
+  --line:#35434f; --rule:#243039; --accent:#4fb6c7; --accent-soft:#113038;
+  --new:#e08a5e; --floor:#1b242d; --void:#111920; --wall:#b7c5d1;
+  --wall-in:#7d8e9d; --shade:#121a21;
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--body); font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased}
+.wrap{max-width:1020px; margin:0 auto; padding:28px 18px 70px}
+header.top{border-bottom:2px solid var(--ink); padding-bottom:18px; margin-bottom:26px}
+.eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); margin:0 0 6px}
+h1{font-family:var(--display); font-weight:700; font-size:clamp(28px,5vw,40px); line-height:1.08; margin:0 0 10px; text-wrap:balance}
+.lede{color:var(--muted); max-width:66ch; margin:0}
+h2{font-family:var(--display); font-weight:600; font-size:22px; margin:0 0 4px; text-wrap:balance}
+p{margin:0 0 12px}
+section{margin:0 0 30px}
+figure{margin:0 0 30px; background:var(--surface); border:1px solid var(--rule); border-radius:4px; padding:18px 16px 14px; overflow-x:auto}
+figure svg{display:block; width:100%; min-width:560px; max-width:100%; height:auto}
+figcaption{margin-top:12px; padding-top:10px; border-top:1px solid var(--rule); color:var(--muted); font-size:14px}
+figcaption b{color:var(--ink); font-weight:600}
+.fig-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; margin-bottom:8px}
+.fig-head .num{font-family:var(--mono); font-size:12px; color:var(--accent); border:1px solid var(--accent); border-radius:2px; padding:1px 6px}
+.cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:12px}
+.card{background:var(--surface); border:1px solid var(--rule); border-radius:4px; padding:14px 15px}
+.card .k{font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+.card .v{font-family:var(--display); font-weight:700; font-size:26px; font-variant-numeric:tabular-nums; margin:2px 0 1px}
+.card .n{font-size:13.5px; color:var(--muted)}
+table{width:100%; border-collapse:collapse; background:var(--surface); border:1px solid var(--rule); border-radius:4px; font-size:15px}
+caption{text-align:left; font-family:var(--display); font-weight:600; font-size:16px; padding:0 0 8px}
+th,td{text-align:left; padding:9px 13px; border-bottom:1px solid var(--rule); vertical-align:top}
+th{font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:500}
+td.n{text-align:right; font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+tr.sum td{background:var(--shade); font-weight:600}
+.ok{color:var(--accent); font-weight:600}
+.tight{color:var(--new); font-weight:600}
+ul{margin:0 0 12px; padding-left:20px}
+li{margin-bottom:7px}
+li::marker{color:var(--accent)}
+.note{border-left:3px solid var(--new); background:var(--surface); padding:13px 16px; border-radius:0 4px 4px 0; font-size:15px; margin-bottom:14px}
+.note strong{color:var(--new)}
+.legend{display:flex; flex-wrap:wrap; gap:14px 22px; font-size:13px; color:var(--muted); margin-top:10px}
+.legend span{display:flex; align-items:center; gap:7px}
+.sw{width:22px; height:0; border-top:3px solid currentColor; display:inline-block}
+.sw.acc{color:var(--accent)}
+.sw.wl{border-top-width:7px; color:var(--wall)}
+.sw.dash{border-top-style:dashed; border-top-width:2px; color:var(--muted)}
+footer{border-top:1px solid var(--rule); padding-top:16px; color:var(--muted); font-size:13.5px}
+.wall{fill:var(--wall)} .wallin{fill:var(--wall-in)} .floor{fill:var(--floor)}
+.void{fill:var(--void)} .shade{fill:var(--shade)} .cut{fill:var(--wall)} .gap{fill:var(--floor)}
+.op{fill:none; stroke:var(--accent); stroke-width:2.2; stroke-linecap:round}
+.op-thin{fill:none; stroke:var(--accent); stroke-width:1.5}
+.fx{fill:var(--floor); stroke:var(--line); stroke-width:1.8; stroke-linejoin:round}
+.fxl{fill:none; stroke:var(--line); stroke-width:1.8}
+.st{fill:none; stroke:var(--line); stroke-width:1.6}
+.st-over{fill:none; stroke:var(--line); stroke-width:1.2; stroke-dasharray:6 5; opacity:.8}
+.ghost{fill:none; stroke:var(--muted); stroke-width:1.4; stroke-dasharray:8 6; opacity:.75}
+.ghostf{fill:var(--shade); stroke:var(--muted); stroke-width:1.4; stroke-dasharray:8 6; opacity:.9}
+.dim{fill:none; stroke:var(--muted); stroke-width:1.1}
+.lead{fill:none; stroke:var(--muted); stroke-width:1; stroke-dasharray:4 4}
+.arr{fill:none; stroke:var(--accent); stroke-width:1.8}
+text{font-family:var(--body)}
+.t-room{fill:var(--ink); font-family:var(--display); font-weight:600; font-size:13px; letter-spacing:.07em}
+.t-sub{fill:var(--muted); font-family:var(--mono); font-size:11px}
+.t-small{fill:var(--muted); font-family:var(--body); font-size:11px}
+.t-dim{fill:var(--muted); font-family:var(--mono); font-size:11.5px}
+.t-edge{fill:var(--muted); font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase}
+.t-acc{fill:var(--accent); font-family:var(--mono); font-size:11px; letter-spacing:.04em}
+.t-new{fill:var(--new); font-family:var(--mono); font-size:11px}
+.t-level{fill:var(--accent); font-family:var(--mono); font-size:11.5px}
+.rm{fill:var(--shade); stroke:var(--line); stroke-width:1.6}
+.rm-main{fill:var(--accent-soft); stroke:var(--accent); stroke-width:1.8}
+.circ{fill:var(--surface); stroke:var(--accent); stroke-width:1.6}
+.stairblk{fill:var(--void); stroke:var(--line); stroke-width:1.6}
+.deckblk{fill:none; stroke:var(--new); stroke-width:2; stroke-dasharray:11 7}
+.outline{fill:none; stroke:var(--wall); stroke-width:3.5}
+.path{fill:none; stroke:var(--new); stroke-width:3.5; stroke-dasharray:9 7; stroke-linecap:round}
+.t-blk{fill:var(--ink); font-family:var(--display); font-weight:600; font-size:14px; letter-spacing:.05em}
+.t-m2{fill:var(--muted); font-family:var(--mono); font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <p class="eyebrow">Sobre tus dos croquis</p>
+  <h1>Tus dos opciones, desarrolladas</h1>
+  <p class="lede">Lo que dibujaste en la opción 2 destraba el proyecto, y no es por dónde va la escalera: es la banda al frente. Al correr la planta alta 2,00 m hacia adelante en todo el ancho, los dormitorios pasan de 3,90 a 5,90 m de fondo, y recién ahí entran dos dormitorios grandes y dos baños. Y el deck cruzando todo el frente —rebatible sobre el patio, firme sobre la cocina— deja el frente de una pieza. Lo único que te doy vuelta es dónde van los baños.</p>
+</header>
+
+<section>
+  <h2>Lo que te doy vuelta, y por qué</h2>
+  <p>En tus dos croquis los baños quedan contra el frente y los dormitorios detrás. Mirá dónde quedan sus ventanas: el dormitorio 2 queda con una sola al pasillo comunero, que mide 0,70 m y tiene la pared del vecino enfrente — una ventana a un muro a medio metro. Y el dormitorio 1, en la opción 2, queda rodeado de medianera ciega al fondo, medianera ciega a la derecha, la escalera a la izquierda y el baño en suite adelante: <b>se queda sin ninguna ventana</b>.</p>
+  <p>El frente es la única fachada buena que tiene esta planta. Entonces la regla es al revés: <b>los dormitorios llegan al frente, y contra la medianera ciega del fondo va el servicio</b> —escalera, pasillo y un baño. Un baño sin ventana se resuelve con conducto y extractor y nadie lo nota; un dormitorio sin luz no se resuelve con nada. Con ese cambio, tu opción 2 queda así.</p>
+</section>
+
+<figure>
+  <div class="fig-head"><span class="num">2</span><h2>Tu opción 2 · banda de 2,00 m y deck en todo el frente</h2></div>
+  <svg viewBox="0 0 980 1010" role="img" aria-label="Opción 2 desarrollada. La planta alta avanza 2,00 metros en todo el ancho: sobre la cocina apoyada en estructura nueva, sobre el patio en columnas. Delante va el deck, 1,75 metros en todo el frente, rebatible sobre el patio. Arriba, contra la medianera del fondo: escalera, pasillo y baño en suite. Los dos dormitorios cruzan la planta hasta el frente. Un paso de 0,90 lleva del pasillo al deck.">
+    <g transform="translate(70,60)">
+      <rect class="deckblk" x="0" y="630" width="850" height="175"/>
+      <line class="op-thin" x1="380" y1="630" x2="380" y2="805"/>
+      <text class="t-blk" x="190" y="700" text-anchor="middle" fill="var(--new)">DECK REBATIBLE</text>
+      <text class="t-m2" x="190" y="721" text-anchor="middle">3,80 × 1,75 · sobre el patio</text>
+      <text class="t-small" x="190" y="745" text-anchor="middle">se pliega y entra sol al patio</text>
+      <text class="t-blk" x="615" y="700" text-anchor="middle" fill="var(--new)">DECK</text>
+      <text class="t-m2" x="615" y="721" text-anchor="middle">4,70 × 1,75 · sobre la cocina</text>
+      <text class="t-small" x="615" y="745" text-anchor="middle">apoyado en el techo existente</text>
+      <text class="t-dim" x="425" y="790" text-anchor="middle">15,0 m² de deck corrido · baranda de 1,10 en todo el borde</text>
+
+      <rect x="0" y="430" width="850" height="200" fill="none" stroke="var(--new)" stroke-width="2.5"/>
+      <text class="t-new" x="190" y="412" text-anchor="middle" font-size="12">sobre el patio: columnas · abajo galería cubierta</text>
+      <text class="t-new" x="640" y="412" text-anchor="middle" font-size="12">sobre la cocina: estructura nueva</text>
+
+      <rect class="stairblk" x="440" y="20" width="390" height="100"/>
+      <line class="st" x1="470" y1="20" x2="470" y2="120"/><line class="st" x1="500" y1="20" x2="500" y2="120"/>
+      <line class="st" x1="530" y1="20" x2="530" y2="120"/><line class="st" x1="560" y1="20" x2="560" y2="120"/>
+      <line class="st" x1="590" y1="20" x2="590" y2="120"/><line class="st" x1="620" y1="20" x2="620" y2="120"/>
+      <line class="st" x1="650" y1="20" x2="650" y2="120"/><line class="st" x1="690" y1="20" x2="690" y2="120"/>
+      <text class="t-m2" x="755" y="75" text-anchor="middle">ESCALERA + VACÍO</text>
+
+      <rect class="circ" x="20" y="20" width="410" height="90"/>
+      <text class="t-m2" x="160" y="72" text-anchor="middle">PASILLO 0,90 · 4,10 de largo</text>
+
+      <rect class="rm" x="20" y="120" width="250" height="500"/>
+      <text class="t-blk" x="145" y="330" text-anchor="middle" font-size="13">DORMITORIO 2</text>
+      <text class="t-m2" x="145" y="350" text-anchor="middle">12,5 m² · 2,50 × 5,00</text>
+      <text class="t-small" x="145" y="374" text-anchor="middle">ventana al deck</text>
+      <text class="t-small" x="145" y="394" text-anchor="middle">+ ventana al pasillo</text>
+
+      <rect class="circ" x="280" y="120" width="90" height="500"/>
+      <text class="t-m2" x="350" y="380" text-anchor="middle" transform="rotate(-90 350 380)">PASO AL DECK 0,90</text>
+
+      <rect class="rm" x="380" y="130" width="180" height="200"/>
+      <text class="t-blk" x="470" y="208" text-anchor="middle" font-size="12">BAÑO EN SUITE</text>
+      <text class="t-m2" x="470" y="228" text-anchor="middle">3,6 m² · 1,80 × 2,00</text>
+      <text class="t-new" x="470" y="251" text-anchor="middle" font-size="11">conducto + extractor</text>
+
+      <rect class="ghostf" x="380" y="340" width="180" height="90"/>
+      <text class="t-small" x="470" y="392" text-anchor="middle">placard</text>
+
+      <rect class="rm" x="380" y="440" width="180" height="180"/>
+      <text class="t-blk" x="470" y="510" text-anchor="middle" font-size="12">BAÑO GENERAL</text>
+      <text class="t-m2" x="470" y="530" text-anchor="middle">3,2 m² · 1,80 × 1,80</text>
+      <text class="t-new" x="470" y="553" text-anchor="middle" font-size="11">con ventana al deck</text>
+
+      <rect class="rm-main" x="570" y="130" width="260" height="490"/>
+      <text class="t-blk" x="700" y="330" text-anchor="middle" font-size="13">DORMITORIO PRINCIPAL</text>
+      <text class="t-m2" x="700" y="350" text-anchor="middle">12,7 m² + 3,6 en suite = 16,3</text>
+      <text class="t-small" x="700" y="374" text-anchor="middle">2,60 × 4,90 · ventana al deck</text>
+      <text class="t-small" x="700" y="394" text-anchor="middle">entra vestidor contra la medianera</text>
+
+      <path class="path" d="M470 95 L325 95 L325 560 L325 680"/>
+      <polygon fill="var(--new)" points="325,702 316,678 334,678"/>
+
+      <rect class="outline" x="0" y="0" width="850" height="430"/>
+      <text class="t-edge" x="425" y="-14" text-anchor="middle">Medianera · ciego</text>
+      <text class="t-edge" x="-26" y="215" text-anchor="middle" transform="rotate(-90 -26 215)">Pasillo comunero</text>
+      <text class="t-edge" x="876" y="300" text-anchor="middle" transform="rotate(90 876 300)">Medianera · ciego</text>
+      <text class="t-dim" x="425" y="945" text-anchor="middle">Planta alta cubierta · 8,50 × 6,30 · 53,6 m²</text>
+    </g>
+  </svg>
+  <figcaption>El servicio va todo contra la medianera del fondo, que es ciega: escalera, pasillo de apenas 4,10 m y el baño en suite. Los dos dormitorios cruzan la planta de punta a punta y llegan al deck, que es la única fachada con luz. El paso de 0,90 m conecta el pasillo con el deck sin cruzar ningún dormitorio, y de camino se le abre la puerta al baño general. Son 53,6 m² cubiertos arriba contra los 36,6 de la versión sin banda: 17 m² más, que es exactamente lo que faltaba para que entraran dos dormitorios y dos baños.</figcaption>
+</figure>
+
+<figure>
+  <div class="fig-head"><span class="num">1</span><h2>Tu opción 1 · sin tocar la cocina</h2></div>
+  <svg viewBox="0 0 980 1010" role="img" aria-label="Opción 1 desarrollada: no se toca la cocina. Un voladizo de 1,60 metros sobre el patio alarga el dormitorio principal y techa la entrada. La escalera va contra la medianera del fondo. Dormitorio principal de 12,2 metros cuadrados, dormitorio 2 de 10,0 y un solo baño de 5,8. El deck ocupa el techo de la cocina entero.">
+    <g transform="translate(70,60)">
+      <rect class="shade" x="-40" y="590" width="420" height="215"/>
+      <text class="t-small" x="170" y="700" text-anchor="middle">Patio abierto</text>
+      <rect class="deckblk" x="380" y="430" width="470" height="375"/>
+      <text class="t-blk" x="615" y="620" text-anchor="middle" fill="var(--new)">DECK</text>
+      <text class="t-m2" x="615" y="641" text-anchor="middle">17,6 m² · techo de la cocina entero</text>
+
+      <rect x="0" y="430" width="380" height="160" fill="none" stroke="var(--new)" stroke-width="2.5"/>
+      <text class="t-new" x="190" y="625" text-anchor="middle" font-size="12">voladizo de 1,60 · abajo techa la entrada</text>
+
+      <rect class="stairblk" x="440" y="20" width="312" height="100"/>
+      <line class="st" x1="470" y1="20" x2="470" y2="120"/><line class="st" x1="500" y1="20" x2="500" y2="120"/>
+      <line class="st" x1="530" y1="20" x2="530" y2="120"/><line class="st" x1="560" y1="20" x2="560" y2="120"/>
+      <line class="st" x1="590" y1="20" x2="590" y2="120"/><line class="st" x1="620" y1="20" x2="620" y2="120"/>
+      <line class="st" x1="650" y1="20" x2="650" y2="120"/><line class="st" x1="690" y1="20" x2="690" y2="120"/>
+      <text class="t-m2" x="690" y="75" text-anchor="middle">ESCALERA + VACÍO</text>
+
+      <rect class="rm" x="20" y="20" width="360" height="160"/>
+      <text class="t-blk" x="200" y="86" text-anchor="middle">BAÑO ÚNICO</text>
+      <text class="t-m2" x="200" y="106" text-anchor="middle">5,8 m² · 3,60 × 1,60</text>
+      <text class="t-new" x="200" y="129" text-anchor="middle" font-size="11">ventana al pasillo comunero</text>
+      <text class="t-new" x="200" y="146" text-anchor="middle" font-size="11">0,80 de paso: los cuatro artefactos entran</text>
+
+      <rect class="rm-main" x="20" y="190" width="360" height="380"/>
+      <text class="t-blk" x="200" y="350" text-anchor="middle">DORMITORIO PRINCIPAL</text>
+      <text class="t-m2" x="200" y="370" text-anchor="middle">12,2 m² · 3,60 × 3,40</text>
+      <text class="t-small" x="200" y="394" text-anchor="middle">ventana al frente en el voladizo</text>
+
+      <rect class="rm" x="500" y="130" width="330" height="280"/>
+      <text class="t-blk" x="665" y="258" text-anchor="middle">DORMITORIO 2</text>
+      <text class="t-m2" x="665" y="278" text-anchor="middle">10,0 m² · 3,30 × 2,80 + nicho</text>
+
+      <rect class="circ" x="390" y="130" width="100" height="280"/>
+      <text class="t-m2" x="478" y="280" text-anchor="middle" transform="rotate(-90 478 280)">PASILLO 1,00</text>
+
+      <path class="path" d="M560 70 L440 70 L440 400 L440 480"/>
+      <polygon fill="var(--new)" points="440,502 431,478 449,478"/>
+      <text class="t-new" x="466" y="458">puerta al deck</text>
+
+      <rect class="outline" x="0" y="0" width="850" height="430"/>
+      <text class="t-edge" x="425" y="-14" text-anchor="middle">Medianera · ciego</text>
+      <text class="t-edge" x="-26" y="215" text-anchor="middle" transform="rotate(-90 -26 215)">Pasillo comunero</text>
+      <text class="t-edge" x="876" y="215" text-anchor="middle" transform="rotate(90 876 215)">Medianera · ciego</text>
+      <text class="t-dim" x="425" y="945" text-anchor="middle">Planta alta cubierta · 42,4 m²</text>
+    </g>
+  </svg>
+  <figcaption>Es la versión barata y es honesta: no se toca la cocina, no hay columnas en el patio, el deck queda entero con 17,6 m² y el patio queda abierto. El voladizo de 1,60 m es una losa en voladizo común, sin apoyos. Lo que no tiene es el segundo baño, y el dormitorio 2 queda en 10,0 m² en vez de 12,5. El baño único sí tiene ventana, al pasillo comunero, con vidrio translúcido.</figcaption>
+</figure>
+
+<section>
+  <table>
+    <caption>Las dos, lado a lado</caption>
+    <thead><tr><th>&nbsp;</th><th class="n">Opción 1</th><th class="n">Opción 2</th></tr></thead>
+    <tbody>
+      <tr><td>Planta alta cubierta</td><td class="n">42,4 m²</td><td class="n">53,6 m²</td></tr>
+      <tr><td>Dormitorio principal</td><td class="n">12,2 m²</td><td class="n">12,7 + 3,6 en suite</td></tr>
+      <tr><td>Dormitorio 2</td><td class="n">10,0 m²</td><td class="n">12,5 m²</td></tr>
+      <tr><td>Baños</td><td class="n">uno, de 5,8</td><td class="n">dos: 3,2 y 3,6</td></tr>
+      <tr><td>Deck</td><td class="n">17,6 m² sobre la cocina</td><td class="n">15,0 m² corrido en todo el frente</td></tr>
+      <tr><td>Patio que queda abierto</td><td class="n ok">13,5 m², entero</td><td class="n tight">nada: 2,00 de galería + 1,75 de deck rebatible</td></tr>
+      <tr><td>Living comedor abajo</td><td class="n">27,0 m²</td><td class="n">27,0 m² + 7,6 de galería</td></tr>
+      <tr><td>Columnas nuevas en el patio</td><td class="n ok">no</td><td class="n tight">dos</td></tr>
+      <tr><td>Estructura sobre la cocina</td><td class="n ok">no</td><td class="n tight">sí, 2,00 m de fondo</td></tr>
+      <tr><td>Se entra al deck sin cruzar nada</td><td class="n ok">sí</td><td class="n ok">sí</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Lo que hay que tener en cuenta de la opción 2</h2>
+  <ul>
+    <li><b>El patio deja de ser patio.</b> Entre la galería de 2,00 m y el deck rebatible de 1,75 m, los 3,75 m de fondo del patio quedan cubiertos. Por eso el deck rebatible es una buena idea y no un capricho: plegado, le devolvés 6,6 m² de cielo abierto al patio. Pero conviene que lo decidas sabiendo que, con el deck desplegado, abajo no entra sol.</li>
+    <li><b>El deck rebatible no puede ser de losa.</b> Va en estructura liviana — perfilería de hierro galvanizado y deck de madera o WPC — colgada de las mismas dos columnas que sostienen la banda. Si lo hacés de hormigón ya no se pliega y encima necesita más columna.</li>
+    <li><b>Los dos decks quedan al mismo nivel y eso hay que forzarlo.</b> El techo de la cocina está a 2,80 y el piso de la planta alta a 2,75. Para que el deck sea una sola superficie corrida, hay que fijar el piso nuevo a 2,85 y nivelar el deck rebatible a esa cota. Se decide antes de armar el encofrado del entrepiso, no después.</li>
+    <li><b>Los 2,00 m sobre la cocina son el ítem más caro.</b> El techo actual de la cocina no está hecho para cargar piso: hay que resolverlo con vigas que crucen los 4,70 m apoyadas en columnas propias al costado, o rehacer ese tramo como losa. Y se trabaja por encima de una cocina en uso.</li>
+    <li><b>Las dos columnas del patio tienen fundación propia</b> y tienen que entrar en el mismo cálculo que las del dúplex. No se agregan después.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Tres cosas que no me quedan claras</h2>
+  <ul>
+    <li><b>El deck rebatible, ¿a qué altura?</b> Lo dibujé arriba, a la misma cota que el deck sobre la cocina, para que sea una sola terraza corrida de 15 m² y se pliegue para dar sol al patio. Si lo que tenías en la cabeza era un deck de madera abajo, a nivel del patio, cambia todo: ahí no hace falta ni estructura ni columnas, pero la terraza de arriba se queda en los 8,2 m² que sobran del techo de la cocina.</li>
+    <li><b>¿Dos baños o uno bueno?</b> En la opción 2 entran dos, pero de 3,2 y 3,6 m²: completos pero justos. Con uno solo tendrías 5,8 m² holgado y 3 m² más para los dormitorios. Con dos adolescentes o con gente quedándose, dos baños gana; si son cuatro personas de la misma familia, uno bueno suele rendir más.</li>
+    <li><b>¿La cocina queda como está?</b> En los dos croquis la dibujaste igual. Pero si en la opción 2 ya vas a estar estructurando sobre su techo, es el momento de decidir si también se abre el vano grande entre la cocina y el living nuevo, porque la viga dintel sale en la misma obra.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="note"><strong>Mi lectura:</strong> la opción 2 es claramente la mejor casa — dos dormitorios de 12,5 m², baño en suite, galería cubierta en la entrada y 15 m² de terraza corrida al frente. Pero es otra obra: estructura sobre la cocina, dos columnas en el patio y el patio entero bajo techo. La opción 1 te da una casa correcta sin tocar nada de lo existente. Si el presupuesto banca la 2, yo iría por la 2 — con una sola condición: que el deck de arriba sea rebatible de verdad, porque si no ese patio no ve el sol nunca más.</div>
+</section>
+
+<footer>
+  Bocetos esquemáticos, sin escala fina ni artefactos dibujados. Decime cuál seguimos y lo paso a plantas, corte y vista.
+</footer>
+
+</div>
+</body>
+</html>
