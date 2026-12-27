@@ -114,187 +114,269 @@ text{font-family:var(--body)}
 <body>
 <div class="wrap">
 <header class="top">
-  <p class="eyebrow">Tu croquis del pasillo central · verificado</p>
-  <h1>Tus dos opciones, desarrolladas</h1>
-  <p class="lede">Este croquis cierra. Lo medí entero y entra: pasillo central de 1,00 m que arranca donde descansa la escalera y termina en la puerta al deck, baño general contra la medianera del fondo, y los dos dormitorios cruzando la planta hasta el frente. Las dos variantes son la misma planta espejada, y lo único que cambia entre ellas es quién se queda con las ventanas al pasillo comunero: el baño o el dormitorio principal.</p>
+  <p class="eyebrow">Tu croquis, dibujado tal cual</p>
+  <h1>Tus dos opciones, con puertas y ventanas</h1>
+  <p class="lede">Dibujé exactamente lo que marcaste, sin cambiarte nada de lugar: baño, pasillo, escalera y dormitorios donde los pusiste en cada opción. Lo único que ajusté son las medidas, para que cada ambiente dé los números que tiene que dar. Puertas con su hoja y su giro, ventanas con su ancho, y el sentido de la escalera.</p>
 </header>
 
-<section>
-  <h2>Por qué funciona</h2>
-  <ul>
-    <li><b>La escalera mide 3,90 m y el lado derecho del fondo mide 3,90 m.</b> Entra justa, recta, contra la medianera ciega, y desemboca exactamente en la cabecera del pasillo. No hace falta descanso aparte: el pasillo es el descanso, por eso lo llevé a 1,00 m — tiene que ser por lo menos tan ancho como la escalera.</li>
-    <li><b>El pasillo cruza los 6,00 m de fondo y termina en el deck.</b> De paso le abre la puerta a los cuatro ambientes. Se lleva 6,0 m², que es mucho, pero es lo que compra que no haya que cruzar ningún dormitorio para nada.</li>
-    <li><b>Los cuatro ambientes tienen luz natural,</b> salvo un baño en la opción 2. Los dos dormitorios llegan al deck, el baño en suite también, y el baño general toma del pasillo comunero.</li>
-  </ul>
-</section>
-
 <figure>
-  <div class="fig-head"><span class="num">1</span><h2>Opción 1 · el baño se queda con el pasillo comunero</h2></div>
-  <svg viewBox="0 0 980 1010" role="img" aria-label="Opción 1: planta alta con pasillo central de 1,00 metro que va desde la escalera hasta la puerta al deck. A la izquierda, baño general de 5,3 metros cuadrados contra la medianera del fondo con ventana al pasillo comunero, y debajo el dormitorio 2 de 13 metros cuadrados. A la derecha, la escalera contra la medianera del fondo y el dormitorio principal de 14,8 con baño en suite de 3,2. Delante, el deck corrido.">
-    <g transform="translate(70,60)">
-      <rect class="deckblk" x="0" y="630" width="850" height="175"/>
-      <line class="op-thin" x1="380" y1="630" x2="380" y2="805"/>
-      <text class="t-blk" x="190" y="700" text-anchor="middle" fill="var(--new)">DECK REBATIBLE</text>
-      <text class="t-m2" x="190" y="721" text-anchor="middle">3,80 × 1,75 · sobre el patio</text>
-      <text class="t-blk" x="615" y="700" text-anchor="middle" fill="var(--new)">DECK</text>
-      <text class="t-m2" x="615" y="721" text-anchor="middle">4,70 × 1,75 · sobre la cocina</text>
-      <text class="t-dim" x="425" y="782" text-anchor="middle">15,0 m² corridos · baranda de 1,10 en todo el borde</text>
+  <div class="fig-head"><span class="num">1</span><h2>Opción 1 · planta alta</h2></div>
+  <svg viewBox="0 0 1070 1060" role="img" aria-label="Planta alta de la opción 1. Baño general arriba a la izquierda con ventana al pasillo comunero y puerta al pasillo. Debajo, dormitorio 2 con ventana al pasillo comunero y ventana al deck. En el centro, pasillo de 1,00 metro de ancho que va de la escalera a la puerta del deck. Arriba a la derecha, escalera recta contra la medianera del fondo. A la derecha, dormitorio principal con su baño en suite adelante, los dos con ventana al deck.">
+    <g transform="translate(110,70)">
+      <rect class="floor" x="20" y="20" width="810" height="590"/>
+      <path class="wall" fill-rule="evenodd" d="M0 0 H850 V630 H0 Z M20 20 V610 H830 V20 Z"/>
 
-      <rect x="0" y="430" width="850" height="200" fill="none" stroke="var(--new)" stroke-width="2.5"/>
-      <text class="t-new" x="190" y="412" text-anchor="middle" font-size="12">banda sobre el patio · columnas · galería abajo</text>
-      <text class="t-new" x="640" y="412" text-anchor="middle" font-size="12">banda sobre la cocina · estructura nueva</text>
+      <rect class="wallin" x="320" y="20" width="10" height="590"/>
+      <rect class="wallin" x="430" y="120" width="10" height="490"/>
+      <rect class="wallin" x="20" y="190" width="300" height="10"/>
+      <rect class="wallin" x="440" y="430" width="390" height="10"/>
+      <rect class="wallin" x="630" y="440" width="10" height="170"/>
 
-      <rect class="circ" x="340" y="20" width="100" height="600"/>
-      <text class="t-m2" x="418" y="400" text-anchor="middle" transform="rotate(-90 418 400)">PASILLO 1,00 · 6,0 m²</text>
+      <line class="st" x1="470" y1="20" x2="470" y2="120"/><line class="st" x1="496" y1="20" x2="496" y2="120"/>
+      <line class="st" x1="522" y1="20" x2="522" y2="120"/><line class="st" x1="548" y1="20" x2="548" y2="120"/>
+      <line class="st" x1="574" y1="20" x2="574" y2="120"/><line class="st" x1="600" y1="20" x2="600" y2="120"/>
+      <line class="st" x1="626" y1="20" x2="626" y2="120"/><line class="st" x1="652" y1="20" x2="652" y2="120"/>
+      <line class="st" x1="678" y1="20" x2="678" y2="120"/><line class="st" x1="704" y1="20" x2="704" y2="120"/>
+      <line class="st" x1="730" y1="20" x2="730" y2="120"/><line class="st" x1="756" y1="20" x2="756" y2="120"/>
+      <line class="st" x1="782" y1="20" x2="782" y2="120"/><line class="st" x1="808" y1="20" x2="808" y2="120"/>
+      <line class="arr" x1="810" y1="70" x2="462" y2="70"/>
+      <polygon fill="var(--accent)" points="446,70 464,63 464,77"/>
+      <rect fill="var(--floor)" x="560" y="38" width="250" height="16"/>
+      <text class="t-acc" x="564" y="50">BAJA · 16 escalones · vacío encima</text>
 
-      <rect class="stairblk" x="440" y="20" width="390" height="100"/>
-      <line class="st" x1="470" y1="20" x2="470" y2="120"/><line class="st" x1="500" y1="20" x2="500" y2="120"/>
-      <line class="st" x1="530" y1="20" x2="530" y2="120"/><line class="st" x1="560" y1="20" x2="560" y2="120"/>
-      <line class="st" x1="590" y1="20" x2="590" y2="120"/><line class="st" x1="620" y1="20" x2="620" y2="120"/>
-      <line class="st" x1="650" y1="20" x2="650" y2="120"/><line class="st" x1="690" y1="20" x2="690" y2="120"/>
-      <text class="t-m2" x="760" y="75" text-anchor="middle">ESCALERA · 3,90 justos</text>
+      <text class="t-room" x="170" y="92" text-anchor="middle" font-size="13">BAÑO GENERAL</text>
+      <text class="t-sub" x="170" y="110" text-anchor="middle">5,1 m² · 3,00 × 1,70</text>
+      <rect class="gap" x="320" y="60" width="10" height="80"/>
+      <path class="op-thin" d="M325 60 A80 80 0 0 0 245 140"/>
+      <line class="op" x1="325" y1="140" x2="245" y2="140"/>
+      <rect class="gap" x="0" y="60" width="20" height="100"/>
+      <line class="op" x1="4" y1="60" x2="4" y2="160"/><line class="op" x1="16" y1="60" x2="16" y2="160"/>
+      <line class="op-thin" x1="10" y1="60" x2="10" y2="160"/>
+      <text class="t-acc" x="42" y="110" text-anchor="middle" transform="rotate(-90 42 110)">1,00 × 0,60</text>
 
-      <rect class="rm" x="20" y="20" width="310" height="170"/>
-      <text class="t-blk" x="175" y="86" text-anchor="middle" font-size="13">BAÑO GENERAL</text>
-      <text class="t-m2" x="175" y="106" text-anchor="middle">5,3 m² · 3,10 × 1,70</text>
-      <text class="t-new" x="175" y="130" text-anchor="middle" font-size="11">ventana al pasillo comunero</text>
-      <text class="t-new" x="175" y="148" text-anchor="middle" font-size="11">los cuatro artefactos, holgado</text>
+      <text class="t-room" x="170" y="330" text-anchor="middle">DORMITORIO 2</text>
+      <text class="t-sub" x="170" y="350" text-anchor="middle">12,3 m² · 3,00 × 4,10</text>
+      <rect class="gap" x="320" y="250" width="10" height="80"/>
+      <path class="op-thin" d="M325 250 A80 80 0 0 0 245 330"/>
+      <line class="op" x1="325" y1="330" x2="245" y2="330"/>
+      <rect class="gap" x="0" y="400" width="20" height="160"/>
+      <line class="op" x1="4" y1="400" x2="4" y2="560"/><line class="op" x1="16" y1="400" x2="16" y2="560"/>
+      <line class="op-thin" x1="10" y1="400" x2="10" y2="560"/>
+      <text class="t-acc" x="42" y="480" text-anchor="middle" transform="rotate(-90 42 480)">1,60 × 1,20</text>
+      <rect class="gap" x="100" y="610" width="160" height="20"/>
+      <line class="op" x1="100" y1="614" x2="260" y2="614"/><line class="op" x1="100" y1="626" x2="260" y2="626"/>
+      <line class="op-thin" x1="100" y1="620" x2="260" y2="620"/>
 
-      <rect class="rm" x="20" y="200" width="310" height="420"/>
-      <text class="t-blk" x="175" y="370" text-anchor="middle" font-size="13">DORMITORIO 2</text>
-      <text class="t-m2" x="175" y="390" text-anchor="middle">13,0 m² · 3,10 × 4,20</text>
-      <text class="t-small" x="175" y="414" text-anchor="middle">ventana al deck + al pasillo</text>
+      <text class="t-room" x="380" y="300" text-anchor="middle" font-size="12" transform="rotate(-90 380 300)">PASILLO 1,00 · 5,9 m²</text>
 
-      <rect class="rm-main" x="450" y="130" width="380" height="300"/>
-      <rect class="rm-main" x="640" y="440" width="190" height="180"/>
-      <line stroke="var(--surface)" stroke-width="3" x1="641" y1="431" x2="829" y2="431"/>
-      <text class="t-blk" x="640" y="270" text-anchor="middle" font-size="13">DORMITORIO PRINCIPAL</text>
-      <text class="t-m2" x="640" y="290" text-anchor="middle">14,8 m² · ventana al deck</text>
-      <text class="t-small" x="640" y="314" text-anchor="middle">entra vestidor contra la medianera</text>
+      <text class="t-room" x="635" y="250" text-anchor="middle">DORMITORIO PRINCIPAL</text>
+      <text class="t-sub" x="635" y="270" text-anchor="middle">14,9 m² · 3,90 × 3,00 + bahía</text>
+      <rect class="gap" x="430" y="180" width="10" height="80"/>
+      <path class="op-thin" d="M435 180 A80 80 0 0 1 515 260"/>
+      <line class="op" x1="435" y1="260" x2="515" y2="260"/>
+      <rect class="gap" x="660" y="610" width="160" height="20"/>
+      <line class="op" x1="660" y1="614" x2="820" y2="614"/><line class="op" x1="660" y1="626" x2="820" y2="626"/>
+      <line class="op-thin" x1="660" y1="620" x2="820" y2="620"/>
 
-      <rect class="rm" x="450" y="440" width="180" height="180"/>
-      <text class="t-blk" x="540" y="510" text-anchor="middle" font-size="12">BAÑO EN SUITE</text>
-      <text class="t-m2" x="540" y="530" text-anchor="middle">3,2 m² · 1,80 × 1,80</text>
-      <text class="t-new" x="540" y="553" text-anchor="middle" font-size="11">ventana al deck</text>
+      <text class="t-room" x="535" y="565" text-anchor="middle" font-size="12">BAÑO EN SUITE</text>
+      <text class="t-sub" x="535" y="583" text-anchor="middle">3,2 m² · 1,90 × 1,70</text>
+      <rect class="gap" x="480" y="430" width="80" height="10"/>
+      <path class="op-thin" d="M480 435 A80 80 0 0 0 560 515"/>
+      <line class="op" x1="560" y1="435" x2="560" y2="515"/>
+      <rect class="gap" x="470" y="610" width="120" height="20"/>
+      <line class="op" x1="470" y1="614" x2="590" y2="614"/><line class="op" x1="470" y1="626" x2="590" y2="626"/>
 
-      <path class="path" d="M470 70 L390 70 L390 560 L390 680"/>
-      <polygon fill="var(--new)" points="390,702 381,678 399,678"/>
+      <rect class="gap" x="340" y="610" width="80" height="20"/>
+      <path class="op-thin" d="M340 610 A80 80 0 0 1 420 530"/>
+      <line class="op" x1="420" y1="610" x2="420" y2="530"/>
+      <text class="t-acc" x="380" y="672" text-anchor="middle">puerta al deck 0,80</text>
 
-      <rect class="outline" x="0" y="0" width="850" height="430"/>
+      <line stroke="var(--new)" stroke-width="1.6" stroke-dasharray="12 6" x1="-30" y1="430" x2="880" y2="430"/>
+      <text class="t-new" x="938" y="430" text-anchor="middle" transform="rotate(90 938 430)" font-size="11">hasta acá llega la planta baja</text>
+
+      <rect class="deckblk" x="0" y="690" width="850" height="150"/>
+      <line class="op-thin" x1="380" y1="690" x2="380" y2="840"/>
+      <text class="t-blk" x="190" y="755" text-anchor="middle" fill="var(--new)">DECK REBATIBLE</text>
+      <text class="t-m2" x="190" y="776" text-anchor="middle">sobre el patio</text>
+      <text class="t-blk" x="615" y="755" text-anchor="middle" fill="var(--new)">DECK</text>
+      <text class="t-m2" x="615" y="776" text-anchor="middle">sobre la cocina</text>
+
       <text class="t-edge" x="425" y="-14" text-anchor="middle">Medianera · ciego</text>
-      <text class="t-edge" x="-26" y="215" text-anchor="middle" transform="rotate(-90 -26 215)">Pasillo comunero</text>
-      <text class="t-edge" x="876" y="300" text-anchor="middle" transform="rotate(90 876 300)">Medianera · ciego</text>
-      <text class="t-dim" x="425" y="945" text-anchor="middle">Planta alta cubierta · 8,50 × 6,30 · 53,6 m²</text>
+      <text class="t-edge" x="-62" y="315" text-anchor="middle" transform="rotate(-90 -62 315)">Pasillo comunero</text>
+      <text class="t-edge" x="896" y="315" text-anchor="middle" transform="rotate(90 896 315)">Medianera · ciego</text>
+
+      <line class="dim" x1="0" y1="-45" x2="850" y2="-45"/>
+      <line class="dim" x1="0" y1="-51" x2="0" y2="-39"/><line class="dim" x1="850" y1="-51" x2="850" y2="-39"/>
+      <rect fill="var(--surface)" x="396" y="-57" width="58" height="16"/>
+      <text class="t-dim" x="425" y="-45" text-anchor="middle" dominant-baseline="middle">8,50</text>
+      <line class="dim" x1="-92" y1="0" x2="-92" y2="630"/>
+      <line class="dim" x1="-98" y1="0" x2="-86" y2="0"/><line class="dim" x1="-98" y1="630" x2="-86" y2="630"/>
+      <rect fill="var(--surface)" x="-104" y="287" width="24" height="56"/>
+      <text class="t-dim" x="-92" y="315" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 -92 315)">6,30</text>
+      <line class="dim" x1="0" y1="900" x2="320" y2="900"/>
+      <line class="dim" x1="0" y1="894" x2="0" y2="906"/><line class="dim" x1="320" y1="894" x2="320" y2="906"/>
+      <text class="t-dim" x="160" y="892" text-anchor="middle">3,00</text>
+      <line class="dim" x1="330" y1="900" x2="430" y2="900"/>
+      <line class="dim" x1="430" y1="894" x2="430" y2="906"/><line class="dim" x1="330" y1="894" x2="330" y2="906"/>
+      <text class="t-dim" x="380" y="892" text-anchor="middle">1,00</text>
+      <line class="dim" x1="440" y1="900" x2="850" y2="900"/>
+      <line class="dim" x1="850" y1="894" x2="850" y2="906"/><line class="dim" x1="440" y1="894" x2="440" y2="906"/>
+      <text class="t-dim" x="645" y="892" text-anchor="middle">3,90 · la escalera entra justa</text>
     </g>
   </svg>
-  <figcaption>El baño general queda contra la medianera del fondo y toma su ventana del pasillo comunero, con vidrio translúcido. Eso lo deja holgado, 3,10 × 1,70, con los cuatro artefactos y lugar de sobra. El principal va a la derecha, donde la medianera es ciega, así que su única orientación es el deck — pero son 14,8 m² y entra un vestidor contra el muro ciego, que es justo lo que ese muro sirve.</figcaption>
+  <figcaption><b>Opción 1, tal cual la marcaste.</b> El baño general arriba a la izquierda, con su puerta al pasillo y su ventana al pasillo comunero. El dormitorio 2 debajo, con dos ventanas: una al pasillo comunero y otra al deck. El pasillo de 1,00 m arranca donde desemboca la escalera y termina en la puerta al deck. A la derecha, el principal con el baño en suite adelante, los dos abriendo al deck.</figcaption>
+  <div class="legend">
+    <span><i class="sw wl"></i> Muro</span>
+    <span><i class="sw acc"></i> Puerta o ventana</span>
+    <span><i class="sw dash"></i> Deck · límite de la planta baja</span>
+  </div>
 </figure>
 
 <figure>
-  <div class="fig-head"><span class="num">2</span><h2>Opción 2 · el principal se queda con el pasillo comunero</h2></div>
-  <svg viewBox="0 0 980 1010" role="img" aria-label="Opción 2: la misma planta espejada. El dormitorio principal pasa a la izquierda, con ventana al pasillo comunero y al deck, y su baño en suite adelante. A la derecha, el baño general sin ventana, con conducto, y el dormitorio 2 de 13 metros cuadrados con ventana al deck.">
-    <g transform="translate(70,60)">
-      <rect class="deckblk" x="0" y="630" width="850" height="175"/>
-      <line class="op-thin" x1="380" y1="630" x2="380" y2="805"/>
-      <text class="t-blk" x="190" y="700" text-anchor="middle" fill="var(--new)">DECK REBATIBLE</text>
-      <text class="t-m2" x="190" y="721" text-anchor="middle">3,80 × 1,75 · sobre el patio</text>
-      <text class="t-blk" x="615" y="700" text-anchor="middle" fill="var(--new)">DECK</text>
-      <text class="t-m2" x="615" y="721" text-anchor="middle">4,70 × 1,75 · sobre la cocina</text>
-      <text class="t-dim" x="425" y="782" text-anchor="middle">15,0 m² corridos · baranda de 1,10 en todo el borde</text>
+  <div class="fig-head"><span class="num">2</span><h2>Opción 2 · planta alta</h2></div>
+  <svg viewBox="0 0 1070 1060" role="img" aria-label="Planta alta de la opción 2. Dormitorio principal arriba a la izquierda con dos ventanas al pasillo comunero, y su baño en suite adelante, también con ventana al pasillo comunero y al deck. En el centro, pasillo de 1,00 metro. Arriba a la derecha, escalera contra la medianera del fondo. A la derecha del pasillo, el baño general sin ventana, con conducto, y debajo el dormitorio 2 con dos ventanas al deck.">
+    <g transform="translate(110,70)">
+      <rect class="floor" x="20" y="20" width="810" height="590"/>
+      <path class="wall" fill-rule="evenodd" d="M0 0 H850 V630 H0 Z M20 20 V610 H830 V20 Z"/>
 
-      <rect x="0" y="430" width="850" height="200" fill="none" stroke="var(--new)" stroke-width="2.5"/>
-      <text class="t-new" x="190" y="412" text-anchor="middle" font-size="12">banda sobre el patio · columnas · galería abajo</text>
-      <text class="t-new" x="640" y="412" text-anchor="middle" font-size="12">banda sobre la cocina · estructura nueva</text>
+      <rect class="wallin" x="320" y="20" width="10" height="590"/>
+      <rect class="wallin" x="430" y="120" width="10" height="490"/>
+      <rect class="wallin" x="20" y="430" width="300" height="10"/>
+      <rect class="wallin" x="440" y="330" width="260" height="10"/>
+      <rect class="wallin" x="690" y="130" width="10" height="200"/>
 
-      <rect class="circ" x="340" y="20" width="100" height="600"/>
-      <text class="t-m2" x="418" y="400" text-anchor="middle" transform="rotate(-90 418 400)">PASILLO 1,00 · 6,0 m²</text>
+      <line class="st" x1="470" y1="20" x2="470" y2="120"/><line class="st" x1="496" y1="20" x2="496" y2="120"/>
+      <line class="st" x1="522" y1="20" x2="522" y2="120"/><line class="st" x1="548" y1="20" x2="548" y2="120"/>
+      <line class="st" x1="574" y1="20" x2="574" y2="120"/><line class="st" x1="600" y1="20" x2="600" y2="120"/>
+      <line class="st" x1="626" y1="20" x2="626" y2="120"/><line class="st" x1="652" y1="20" x2="652" y2="120"/>
+      <line class="st" x1="678" y1="20" x2="678" y2="120"/><line class="st" x1="704" y1="20" x2="704" y2="120"/>
+      <line class="st" x1="730" y1="20" x2="730" y2="120"/><line class="st" x1="756" y1="20" x2="756" y2="120"/>
+      <line class="st" x1="782" y1="20" x2="782" y2="120"/><line class="st" x1="808" y1="20" x2="808" y2="120"/>
+      <line class="arr" x1="810" y1="70" x2="462" y2="70"/>
+      <polygon fill="var(--accent)" points="446,70 464,63 464,77"/>
+      <rect fill="var(--floor)" x="560" y="38" width="250" height="16"/>
+      <text class="t-acc" x="564" y="50">BAJA · 16 escalones · vacío encima</text>
 
-      <rect class="stairblk" x="440" y="20" width="390" height="100"/>
-      <line class="st" x1="470" y1="20" x2="470" y2="120"/><line class="st" x1="500" y1="20" x2="500" y2="120"/>
-      <line class="st" x1="530" y1="20" x2="530" y2="120"/><line class="st" x1="560" y1="20" x2="560" y2="120"/>
-      <line class="st" x1="590" y1="20" x2="590" y2="120"/><line class="st" x1="620" y1="20" x2="620" y2="120"/>
-      <line class="st" x1="650" y1="20" x2="650" y2="120"/><line class="st" x1="690" y1="20" x2="690" y2="120"/>
-      <text class="t-m2" x="760" y="75" text-anchor="middle">ESCALERA · 3,90 justos</text>
+      <text class="t-room" x="170" y="212" text-anchor="middle">DORMITORIO PRINCIPAL</text>
+      <text class="t-sub" x="170" y="232" text-anchor="middle">12,3 m² · 3,00 × 4,10</text>
+      <rect class="gap" x="320" y="80" width="10" height="80"/>
+      <path class="op-thin" d="M325 80 A80 80 0 0 0 245 160"/>
+      <line class="op" x1="325" y1="160" x2="245" y2="160"/>
+      <rect class="gap" x="0" y="80" width="20" height="140"/>
+      <line class="op" x1="4" y1="80" x2="4" y2="220"/><line class="op" x1="16" y1="80" x2="16" y2="220"/>
+      <line class="op-thin" x1="10" y1="80" x2="10" y2="220"/>
+      <text class="t-acc" x="42" y="150" text-anchor="middle" transform="rotate(-90 42 150)">1,40 × 1,20</text>
+      <rect class="gap" x="0" y="280" width="20" height="120"/>
+      <line class="op" x1="4" y1="280" x2="4" y2="400"/><line class="op" x1="16" y1="280" x2="16" y2="400"/>
+      <line class="op-thin" x1="10" y1="280" x2="10" y2="400"/>
+      <text class="t-acc" x="42" y="340" text-anchor="middle" transform="rotate(-90 42 340)">1,20 × 1,20</text>
 
-      <rect class="rm-main" x="20" y="20" width="310" height="410"/>
-      <rect class="rm-main" x="210" y="440" width="120" height="180"/>
-      <line stroke="var(--surface)" stroke-width="3" x1="211" y1="431" x2="329" y2="431"/>
-      <text class="t-blk" x="175" y="240" text-anchor="middle" font-size="13">DORMITORIO PRINCIPAL</text>
-      <text class="t-m2" x="175" y="260" text-anchor="middle">15,4 m² · 3,10 × 4,10 + bahía</text>
-      <text class="t-small" x="175" y="284" text-anchor="middle">ventana al pasillo comunero</text>
-      <text class="t-small" x="175" y="304" text-anchor="middle">+ ventana al deck</text>
+      <text class="t-room" x="170" y="505" text-anchor="middle" font-size="12">BAÑO EN SUITE</text>
+      <text class="t-sub" x="170" y="523" text-anchor="middle">5,1 m² · 3,00 × 1,70</text>
+      <rect class="gap" x="120" y="430" width="80" height="10"/>
+      <path class="op-thin" d="M120 435 A80 80 0 0 0 200 515"/>
+      <line class="op" x1="200" y1="435" x2="200" y2="515"/>
+      <rect class="gap" x="0" y="470" width="20" height="100"/>
+      <line class="op" x1="4" y1="470" x2="4" y2="570"/><line class="op" x1="16" y1="470" x2="16" y2="570"/>
+      <rect class="gap" x="150" y="610" width="120" height="20"/>
+      <line class="op" x1="150" y1="614" x2="270" y2="614"/><line class="op" x1="150" y1="626" x2="270" y2="626"/>
 
-      <rect class="rm" x="20" y="440" width="180" height="180"/>
-      <text class="t-blk" x="110" y="510" text-anchor="middle" font-size="12">BAÑO EN SUITE</text>
-      <text class="t-m2" x="110" y="530" text-anchor="middle">3,2 m² · 1,80 × 1,80</text>
-      <text class="t-new" x="110" y="553" text-anchor="middle" font-size="11">ventana al deck</text>
+      <text class="t-room" x="380" y="300" text-anchor="middle" font-size="12" transform="rotate(-90 380 300)">PASILLO 1,00 · 5,9 m²</text>
 
-      <rect class="rm" x="450" y="130" width="250" height="200"/>
-      <text class="t-blk" x="575" y="210" text-anchor="middle" font-size="13">BAÑO GENERAL</text>
-      <text class="t-m2" x="575" y="230" text-anchor="middle">5,0 m² · 2,50 × 2,00</text>
-      <text class="t-new" x="575" y="254" text-anchor="middle" font-size="11">sin ventana · conducto + extractor</text>
+      <text class="t-room" x="565" y="215" text-anchor="middle" font-size="13">BAÑO GENERAL</text>
+      <text class="t-sub" x="565" y="233" text-anchor="middle">5,0 m² · 2,50 × 2,00</text>
+      <rect class="fx" x="640" y="140" width="40" height="40"/>
+      <line class="fxl" x1="640" y1="140" x2="680" y2="180"/><line class="fxl" x1="680" y1="140" x2="640" y2="180"/>
+      <text class="t-small" x="660" y="200" text-anchor="middle">conducto</text>
+      <rect class="gap" x="430" y="180" width="10" height="80"/>
+      <path class="op-thin" d="M435 180 A80 80 0 0 1 515 260"/>
+      <line class="op" x1="435" y1="260" x2="515" y2="260"/>
 
-      <rect class="rm" x="450" y="340" width="380" height="280"/>
-      <rect class="rm" x="710" y="130" width="120" height="200"/>
-      <line stroke="var(--surface)" stroke-width="3" x1="711" y1="339" x2="829" y2="339"/>
-      <text class="t-blk" x="640" y="470" text-anchor="middle" font-size="13">DORMITORIO 2</text>
-      <text class="t-m2" x="640" y="490" text-anchor="middle">13,0 m² · ventana al deck</text>
-      <text class="t-small" x="770" y="240" text-anchor="middle">placard</text>
+      <rect class="ghostf" x="700" y="140" width="120" height="180"/>
+      <text class="t-small" x="760" y="238" text-anchor="middle" transform="rotate(-90 760 238)">placard</text>
 
-      <path class="path" d="M470 70 L390 70 L390 560 L390 680"/>
-      <polygon fill="var(--new)" points="390,702 381,678 399,678"/>
+      <text class="t-room" x="635" y="470" text-anchor="middle">DORMITORIO 2</text>
+      <text class="t-sub" x="635" y="490" text-anchor="middle">13,1 m² · 3,90 × 2,70 + placard</text>
+      <rect class="gap" x="430" y="400" width="10" height="80"/>
+      <path class="op-thin" d="M435 400 A80 80 0 0 1 515 480"/>
+      <line class="op" x1="435" y1="480" x2="515" y2="480"/>
+      <rect class="gap" x="480" y="610" width="160" height="20"/>
+      <line class="op" x1="480" y1="614" x2="640" y2="614"/><line class="op" x1="480" y1="626" x2="640" y2="626"/>
+      <line class="op-thin" x1="480" y1="620" x2="640" y2="620"/>
+      <rect class="gap" x="680" y="610" width="140" height="20"/>
+      <line class="op" x1="680" y1="614" x2="820" y2="614"/><line class="op" x1="680" y1="626" x2="820" y2="626"/>
+      <line class="op-thin" x1="680" y1="620" x2="820" y2="620"/>
 
-      <rect class="outline" x="0" y="0" width="850" height="430"/>
+      <rect class="gap" x="340" y="610" width="80" height="20"/>
+      <path class="op-thin" d="M340 610 A80 80 0 0 1 420 530"/>
+      <line class="op" x1="420" y1="610" x2="420" y2="530"/>
+      <text class="t-acc" x="380" y="672" text-anchor="middle">puerta al deck 0,80</text>
+
+      <line stroke="var(--new)" stroke-width="1.6" stroke-dasharray="12 6" x1="-30" y1="430" x2="880" y2="430"/>
+      <text class="t-new" x="938" y="430" text-anchor="middle" transform="rotate(90 938 430)" font-size="11">hasta acá llega la planta baja</text>
+
+      <rect class="deckblk" x="0" y="690" width="850" height="150"/>
+      <line class="op-thin" x1="380" y1="690" x2="380" y2="840"/>
+      <text class="t-blk" x="190" y="755" text-anchor="middle" fill="var(--new)">DECK REBATIBLE</text>
+      <text class="t-m2" x="190" y="776" text-anchor="middle">sobre el patio</text>
+      <text class="t-blk" x="615" y="755" text-anchor="middle" fill="var(--new)">DECK</text>
+      <text class="t-m2" x="615" y="776" text-anchor="middle">sobre la cocina</text>
+
       <text class="t-edge" x="425" y="-14" text-anchor="middle">Medianera · ciego</text>
-      <text class="t-edge" x="-26" y="215" text-anchor="middle" transform="rotate(-90 -26 215)">Pasillo comunero</text>
-      <text class="t-edge" x="876" y="300" text-anchor="middle" transform="rotate(90 876 300)">Medianera · ciego</text>
-      <text class="t-dim" x="425" y="945" text-anchor="middle">Planta alta cubierta · 8,50 × 6,30 · 53,6 m²</text>
+      <text class="t-edge" x="-62" y="315" text-anchor="middle" transform="rotate(-90 -62 315)">Pasillo comunero</text>
+      <text class="t-edge" x="896" y="315" text-anchor="middle" transform="rotate(90 896 315)">Medianera · ciego</text>
+
+      <line class="dim" x1="0" y1="-45" x2="850" y2="-45"/>
+      <line class="dim" x1="0" y1="-51" x2="0" y2="-39"/><line class="dim" x1="850" y1="-51" x2="850" y2="-39"/>
+      <rect fill="var(--surface)" x="396" y="-57" width="58" height="16"/>
+      <text class="t-dim" x="425" y="-45" text-anchor="middle" dominant-baseline="middle">8,50</text>
+      <line class="dim" x1="-92" y1="0" x2="-92" y2="630"/>
+      <line class="dim" x1="-98" y1="0" x2="-86" y2="0"/><line class="dim" x1="-98" y1="630" x2="-86" y2="630"/>
+      <rect fill="var(--surface)" x="-104" y="287" width="24" height="56"/>
+      <text class="t-dim" x="-92" y="315" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 -92 315)">6,30</text>
+      <line class="dim" x1="0" y1="900" x2="320" y2="900"/>
+      <line class="dim" x1="0" y1="894" x2="0" y2="906"/><line class="dim" x1="320" y1="894" x2="320" y2="906"/>
+      <text class="t-dim" x="160" y="892" text-anchor="middle">3,00</text>
+      <line class="dim" x1="330" y1="900" x2="430" y2="900"/>
+      <line class="dim" x1="430" y1="894" x2="430" y2="906"/><line class="dim" x1="330" y1="894" x2="330" y2="906"/>
+      <text class="t-dim" x="380" y="892" text-anchor="middle">1,00</text>
+      <line class="dim" x1="440" y1="900" x2="850" y2="900"/>
+      <line class="dim" x1="850" y1="894" x2="850" y2="906"/><line class="dim" x1="440" y1="894" x2="440" y2="906"/>
+      <text class="t-dim" x="645" y="892" text-anchor="middle">3,90 · la escalera entra justa</text>
     </g>
   </svg>
-  <figcaption>Misma planta, espejada. El principal se corre al lado del pasillo comunero y gana una segunda orientación: ventana al oeste además de la del deck, que es lo que hace que un dormitorio se ventile cruzado y no se caldee. El que paga es el baño general, que queda contra las dos medianeras ciegas y sale sin ventana, con conducto y extractor. A cambio crece a 5,0 m², bien cuadrado.</figcaption>
+  <figcaption><b>Opción 2, tal cual la marcaste.</b> El principal arriba a la izquierda con dos ventanas al pasillo comunero, y su baño en suite adelante — que además de la ventana al pasillo tiene una al deck, así que el baño queda bien iluminado. A la derecha del pasillo, el baño general debajo de la escalera y el dormitorio 2 con dos ventanas al deck.</figcaption>
 </figure>
 
 <section>
+  <h2>Puertas y ventanas, una por una</h2>
   <table>
-    <caption>Las dos, lado a lado</caption>
-    <thead><tr><th>&nbsp;</th><th class="n">Opción 1</th><th class="n">Opción 2</th></tr></thead>
+    <thead><tr><th>Abertura</th><th class="n">Opción 1</th><th class="n">Opción 2</th></tr></thead>
     <tbody>
-      <tr><td>Dormitorio principal</td><td class="n">14,8 m² · una orientación</td><td class="n">15,4 m² · dos orientaciones</td></tr>
-      <tr><td>Dormitorio 2</td><td class="n">13,0 m² · dos orientaciones</td><td class="n">13,0 m² · una orientación</td></tr>
-      <tr><td>Baño general</td><td class="n ok">5,3 m² con ventana</td><td class="n tight">5,0 m² sin ventana</td></tr>
-      <tr><td>Baño en suite</td><td class="n">3,2 m² con ventana</td><td class="n">3,2 m² con ventana</td></tr>
-      <tr><td>Pasillo</td><td class="n">6,0 m²</td><td class="n">6,0 m²</td></tr>
-      <tr><td>Deck corrido</td><td class="n">15,0 m²</td><td class="n">15,0 m²</td></tr>
-      <tr><td>Planta alta cubierta</td><td class="n">53,6 m²</td><td class="n">53,6 m²</td></tr>
-      <tr class="sum"><td>Qué se lleva el pasillo comunero</td><td class="n">el baño general</td><td class="n">el dormitorio principal</td></tr>
+      <tr><td>Puerta del baño general</td><td class="n">0,80 · desde el pasillo</td><td class="n">0,80 · desde el pasillo</td></tr>
+      <tr><td>Puerta del dormitorio 2</td><td class="n">0,80 · desde el pasillo</td><td class="n">0,80 · desde el pasillo</td></tr>
+      <tr><td>Puerta del dormitorio principal</td><td class="n">0,80 · desde el pasillo</td><td class="n">0,80 · desde el pasillo</td></tr>
+      <tr><td>Puerta del baño en suite</td><td class="n">0,80 · desde el principal</td><td class="n">0,80 · desde el principal</td></tr>
+      <tr><td>Puerta al deck</td><td class="n">0,80 · al final del pasillo</td><td class="n">0,80 · al final del pasillo</td></tr>
+      <tr><td>Ventanas al pasillo comunero</td><td class="n">baño 1,00 · dormitorio 2 de 1,60</td><td class="n">principal 1,40 y 1,20 · en suite 1,00</td></tr>
+      <tr><td>Ventanas al deck</td><td class="n">dormitorio 2 de 1,60 · principal 1,60 · en suite 1,20</td><td class="n">en suite 1,20 · dormitorio 2 de 1,60 y 1,40</td></tr>
+      <tr><td>Baño sin ventana</td><td class="n ok">ninguno</td><td class="n tight">el general · conducto + extractor</td></tr>
     </tbody>
   </table>
 </section>
 
 <section>
-  <h2>Cuál elegiría, y por qué</h2>
-  <p><b>La opción 2.</b> El pasillo comunero no es una buena vista y la ventana va a tener vidrio translúcido igual, pero sí sirve para una cosa que importa: <b>ventilación cruzada</b>. Un dormitorio con ventana en dos paredes enfrentadas se barre solo en verano; uno con una sola abertura se calienta y se queda quieto. Ese beneficio rinde mucho más en el dormitorio donde dormís todas las noches que en el baño, donde estás veinte minutos y donde un extractor hace el trabajo igual de bien.</p>
-  <p>El costo de elegir la 2 es un baño general sin ventana. Eso se resuelve bien y es completamente normal: conducto vertical hasta el techo, extractor conectado a la llave de luz con temporizador, y buena iluminación artificial. En cambio, un dormitorio sin ventilación cruzada no se arregla con nada después.</p>
-  <p>Hay un detalle más a favor de la 2: el principal queda del lado del patio y el dormitorio 2 del lado de la cocina, o sea arriba del ruido de la cocina y del deck. Si el dormitorio 2 es del adolescente, mejor que el ruido le toque a él y no a ustedes.</p>
-</section>
-
-<section>
-  <h2>Lo que hay que resolver sí o sí antes de dibujar el plano final</h2>
+  <h2>Lo único que ajusté, y por qué</h2>
   <ul>
-    <li><b>El pasillo es el descanso de la escalera, por eso lo llevé a 1,00 m.</b> En tu croquis estaba más angosto. La escalera mide 1,00 de ancho y el descanso de llegada no puede ser más angosto que ella. Con 0,80 no pasa la aprobación y, peor, es incómodo todos los días.</li>
-    <li><b>La escalera entra justa: 3,90 m contra 3,90 m disponibles.</b> Son 16 alzadas de 0,172 y 15 pedadas de 0,26. Si tu municipio exige pedada de 0,28, la escalera pasa a 4,20 m y ya no entra recta contra el fondo: habría que meterle un tramo de giro. Eso lo averiguamos antes de nada.</li>
-    <li><b>El nivel del piso alto a 2,85, no a 2,75.</b> El techo de la cocina está a 2,80. Si el piso nuevo queda a 2,75, el deck sobre la cocina queda 5 cm más alto que el piso de adentro y tenés un escalón al revés en la puerta. Se fija en el encofrado del entrepiso.</li>
-    <li><b>Las dos columnas del patio y la estructura sobre la cocina van en el mismo cálculo.</b> No se agregan después.</li>
-    <li><b>El deck rebatible, en estructura liviana.</b> Perfilería galvanizada y deck de madera o WPC, colgado de las mismas columnas. De hormigón no se pliega.</li>
+    <li><b>El pasillo quedó en 1,00 m.</b> Es el descanso de llegada de la escalera y no puede ser más angosto que ella. Es la única medida que no se puede negociar de todo el dibujo.</li>
+    <li><b>Las paredes están dibujadas con su espesor real de 0,20 m.</b> Por eso los ambientes dan un poco menos que si se midiera de línea a línea en el croquis.</li>
+    <li><b>En la opción 2 le agregué al baño en suite una ventana al deck</b>, además de la que tiene al pasillo comunero. No cambia nada de lugar y lo deja con luz de los dos lados.</li>
   </ul>
-</section>
-
-<section>
-  <div class="note"><strong>Dónde estamos:</strong> la planta alta ya cierra, con medidas verificadas. Lo que falta es la planta baja — dónde cae la escalera abajo, el toilette, el vano a la cocina y la entrada bajo la galería — y después el corte y la vista. Decime si vamos con la 2 y lo paso todo a plano.</div>
+  <div class="note"><strong>Una sola observación, y la decidís vos:</strong> en la opción 2 el dormitorio principal toma luz únicamente del pasillo comunero, porque el baño en suite le tapa el frente. Son dos ventanas, así que luz tiene, pero no ventila cruzado y en verano se calienta. Si alguna vez querés corregir eso, se arregla corriendo el baño en suite a la mitad del ancho y dejándole al principal la otra mitad hacia el deck, sin mover nada más. Avisame si querés que lo dibuje y lo hago aparte, sin tocar esta.</div>
 </section>
 
 <footer>
-  Bocetos esquemáticos a escala, sin artefactos dibujados. Cotas en metros.
+  Planta alta a escala. Cotas en metros. Puertas de 0,80 m con su hoja y su giro; ventanas con ancho y alto.
 </footer>
 
 </div>
