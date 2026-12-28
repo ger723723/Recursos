@@ -1,12 +1,12 @@
 """python video.py carpeta [paso]  -> cuadros PNG + labels.json. 20 cuadros por segundo."""
 import bpy, sys, os, math, json, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import casa, render
+import casa, render, foto
 from casa import V, PA, R
 from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view as w2c
 FPS=20; out=sys.argv[1]; paso=int(sys.argv[2]) if len(sys.argv)>2 else 1; os.makedirs(out,exist_ok=True)
-casa.construir(); casa.cielo(); cam=render.setup(6); s=bpy.context.scene; c=s.cycles
+casa.construir(); foto.cielo(91,1); cam=render.setup(6); s=bpy.context.scene; c=s.cycles
 c.max_bounces=4; c.diffuse_bounces=3; c.glossy_bounces=2; c.use_adaptive_sampling=False; c.denoising_quality='BALANCED'
 s.render.resolution_x,s.render.resolution_y=960,540; s.view_settings.use_white_balance=True
 ease=lambda t:(lambda u:u*u*(3-2*u))(max(0,min(1,t)))
@@ -37,7 +37,7 @@ def armado(t):
         if u<=0: hid|=set(g)
     render.oculta(hid); a=math.radians(62+13*ease(t/13)); el=ease((t-9.6)/2.6); r=1300+150*el; h=2150-1560*el
     eye=(430+r*math.cos(a)*-.9, 430+r*math.sin(a)*.95, h); render.aim(cam,eye,(425,430-10*el,120+110*el)); cam.data.lens=35.5-6.5*el
-    s.view_settings.exposure=0; s.view_settings.white_balance_temperature=6300
+    s.view_settings.exposure=-.1; s.view_settings.white_balance_temperature=7000
     L=[]
     if .3<t<1.7: L+=[('Cocina existente',(630,600,0)),('Patio',(190,700,0))]
     if 3.0<t<5.6: L+=[('Living comedor · 25,4 m²',(255,215,0)),('Toilette',(520,100,250)),('Escalera',(765,120,70)),('Entrada',(105,440,0)),('Cocina',(630,560,0))]
@@ -45,25 +45,27 @@ def armado(t):
     return L
 # ---- escena 2: recorrido, a la altura de los ojos
 h=152; Z=PA+h
-OJO=[(0,140,1000,158),(2.6,105,560,h),(4.2,104,400,h),(5.6,150,262,h),(7.6,330,246,h),(9.6,560,285,h),(11.2,735,300,h),(12.4,778,225,h+10),(13.8,776,92,4*R+h),(15.0,715,68,5*R+h),(18.0,470,66,15*R+h),(19.3,388,72,Z),(20.4,380,130,Z),(21.8,386,320,Z),(22.7,418,424,Z),(23.8,434,525,Z),(25.0,470,690,Z),(26.5,455,775,Z)]
-MIRA=[(0,200,430,190),(2.6,120,200,150),(4.2,130,60,130),(5.0,300,60,120),(6.0,470,120,115),(7.6,640,200,115),(9.6,790,130,110),(11.2,778,90,130),(12.4,775,0,150),(13.8,600,55,215),(15.0,440,66,PA+60),(18.0,300,68,PA+140),(19.3,365,190,PA+135),(20.4,382,420,PA+130),(22.6,470,680,PA+125),(23.8,640,800,PA+110),(25.2,760,620,PA+115),(26.5,620,500,PA+135)]
+OJO=[(0,66,1230,158),(1.4,72,900,155),(2.6,100,570,h),(4.2,104,400,h),(5.6,150,262,h),(7.6,330,246,h),(9.6,560,285,h),(11.2,735,300,h),(12.4,778,225,h+10),(13.8,776,92,4*R+h),(15.0,715,68,5*R+h),(18.0,470,66,15*R+h),(19.3,388,72,Z),(20.4,380,130,Z),(21.8,386,320,Z),(22.7,418,424,Z),(23.8,434,525,Z),(25.0,470,690,Z),(26.5,455,775,Z)]
+MIRA=[(0,150,430,185),(1.4,170,430,175),(2.6,120,200,150),(4.2,130,60,130),(5.0,300,60,120),(6.0,470,120,115),(7.6,640,200,115),(9.6,790,130,110),(11.2,778,90,130),(12.4,775,0,150),(13.8,600,55,215),(15.0,440,66,PA+60),(18.0,300,68,PA+140),(19.3,365,190,PA+135),(20.4,382,420,PA+130),(22.6,470,680,PA+125),(23.8,640,800,PA+110),(25.2,760,620,PA+115),(26.5,620,500,PA+135)]
 def paseo(t):
     render.oculta(('P_toilette',) if False else ()); 
     for e in emp.values(): e.location.z=0
     render.aim(cam,smooth(OJO,t),smooth(MIRA,t)); cam.data.lens=19
-    dentro=ease((t-2.4)/1.8)*(1-ease((t-22.6)/1.6)); s.view_settings.exposure=-.1+.55*dentro; s.view_settings.white_balance_temperature=6300-800*dentro
+    dentro=ease((t-2.4)/1.8)*(1-ease((t-22.6)/1.6)); s.view_settings.exposure=.1+.9*dentro; s.view_settings.white_balance_temperature=7200-1900*dentro
     return []
-def toma(hid, e0, e1, m0, m1, lens, ex=.45):
+def toma(hid, e0, e1, m0, m1, lens, ex=1.0):
     def f(t):
         u=t/3; render.oculta(hid); render.aim(cam,tuple(a+(b-a)*u for a,b in zip(e0,e1)),tuple(a+(b-a)*u for a,b in zip(m0,m1)),True,lens); cam.data.lens=lens
-        s.view_settings.exposure=ex; s.view_settings.white_balance_temperature=5500; return []
+        s.view_settings.exposure=ex; s.view_settings.white_balance_temperature=5300; return []
     return f
 P=PA
 ESC=[('armado',13,armado),('paseo',26.5,paseo),
  ('principal',3,toma(('P_principal',),(446,275,P+150),(490,300,P+148),(760,325,P+95),(760,335,P+95),17)),
  ('dormi2',3,toma(('P_dormi2',),(316,402,P+150),(292,392,P+148),(90,345,P+88),(80,330,P+88),16)),
- ('bano',3,toma(('P_bano',),(318,196,P+150),(294,192,P+148),(110,80,P+92),(100,85,P+92),16,.4)),
- ('cocina',3,toma((),(615,215,150),(605,330,150),(590,640,120),(585,640,120),21,.35))]
+ ('bano',3,toma(('P_bano',),(318,196,P+150),(294,192,P+148),(110,80,P+92),(100,85,P+92),16,.95)),
+ ('cocina',3,toma((),(640,215,152),(650,330,152),(640,640,118),(665,640,116),19,.95)),
+ ('cocina2',3,toma(('P_cocina',),(408,592,155),(432,600,154),(700,612,108),(705,610,108),17,.95)),
+ ('patio',3,toma((),(58,535,160),(80,585,160),(285,800,88),(285,790,88),18,.35))]
 if __name__=='__main__':
     k=0; lab={}; t0=time.time()
     for n,d,f in ESC:

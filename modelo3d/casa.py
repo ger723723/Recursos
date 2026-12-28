@@ -8,7 +8,8 @@ R = 285/16            # alzada 17,8
 PA = 285              # nivel planta alta
 COL = {}
 
-def V(x, y, z): return (x*S, -y*S, z*S)
+MIR = [None]          # eje de espejo (suma de x) para dibujar un mueble dado vuelta
+def V(x, y, z): return ((MIR[0]-x if MIR[0] else x)*S, -y*S, z*S)
 
 def col(name):
     if name not in COL:
@@ -123,6 +124,10 @@ def materiales():
         else:
             g = n.new('ShaderNodeBsdfTranslucent'); g.inputs[0].default_value = (.9,.95,.95,1); mx.inputs[0].default_value = .85
         l.new(a.outputs[0], mx.inputs[1]); l.new(g.outputs[0], mx.inputs[2]); l.new(mx.outputs[0], o.inputs[0]); M[nme] = m
+    for nme,a,b,ra in (('revoque_viejo',(.30,.26,.215),(.46,.41,.35),.95),('revoque_verde',(.33,.37,.31),(.43,.47,.40),.95),('vereda',(.24,.235,.22),(.36,.35,.33),.9),('cemento',(.30,.295,.28),(.42,.41,.39),.9),('asfalto',(.05,.05,.052),(.09,.09,.09),.95)):
+        m=mat(nme,b,ra); t,n,l,q=nt(m); f=noise(m,coords(m),1.7,10,.4); l.new(ramp(m,f,[(.3,a),(.7,b)]),q.inputs['Base Color']); bump(m,noise(m,coords(m),22 if nme=='revoque_viejo' else 70),.6 if nme=='revoque_viejo' else .2,.02 if nme=='revoque_viejo' else .004)
+    mat('chapa',(.055,.062,.066),.5,.5); mat('barro',(.42,.17,.085),.8)
+    for nme,c,ra in (('ceramico',(.56,.53,.46),.3),('taco',(.27,.235,.19),.35),('junta',(.33,.31,.27),.9),('verde',(.055,.21,.07),.85),('crema',(.66,.61,.48),.38),('wengue',(.035,.026,.023),.42),('granito',(.12,.115,.11),.14),('azulejo_cocina',(.55,.49,.43),.25),('naranja',(.62,.14,.025),.4)): mat(nme,c,ra)
     # luz visible
     m = mat('foco', (1,1,1)); b = m.node_tree.nodes['Principled BSDF']; b.inputs['Emission Color'].default_value=(1,.88,.74,1); b.inputs['Emission Strength'].default_value = 9
     # lajas del patio
@@ -162,6 +167,11 @@ def soft(x, y, z, w, d, h, m, r=6, name='almohadon'):
     o = box(x,y,z,w,d,h,m,0,name)
     b = o.modifiers.new('b','BEVEL'); b.width=min(r, w*.45, d*.45, h*.45)*S; b.segments=4
     s = o.modifiers.new('s','SUBSURF'); s.levels=s.render_levels=1
+    if m.startswith(('tela','sabana')) and max(w,d,h)>25:
+        s.levels=s.render_levels=4
+        for nme,esc,f in (('arruga',.26,1.5),('pliegue',.09,.5)):
+            t=bpy.data.textures.get(nme) or bpy.data.textures.new(nme,'CLOUDS'); t.noise_scale=esc; t.noise_depth=2
+            q=o.modifiers.new(nme,'DISPLACE'); q.texture=t; q.texture_coords='GLOBAL'; q.strength=f*S*(1.5 if min(w,d,h)>12 else .8); q.mid_level=.5
     for p in o.data.polygons: p.use_smooth=True
     return o
 def prism_xz(pts, y0, y1, m, name='prisma', bevel=0):
@@ -244,7 +254,7 @@ def light(x, y, z, sx, sy, power, color=(1,.88,.74), rot=(0,0,0), cam=False, spr
 def spot(x, y, zc, power=16):
     """Dicroica embutida en el cielorraso a z=zc"""
     prev = cur[0]; use('LUZ_PA' if zc > 300 else 'LUZ_PB')
-    cyl(x, y, zc-.8, 4.6, 1, 'blanco'); cyl(x, y, zc-1.0, 3.4, .3, 'foco'); light(x, y, zc-2, 8, 8, power, spread=2.4); use(prev)
+    cyl(x, y, zc-.8, 4.6, 1, 'blanco'); cyl(x, y, zc-1.0, 3.4, .3, 'foco'); light(x, y, zc-2, 8, 8, power*.5, spread=2.4); use(prev)
 
 # ------------------------------------------------------------ plantas
 def leafmesh(vs, fs, base, ang, tilt, L, W, bend=.6, n=5):
@@ -449,33 +459,71 @@ def techo():
     for x,y,w,d in ((-2,-2,854,17),(-2,517,854,17),(-2,15,17,502),(835,15,17,502)): box(x,y,570,w,d,18,'fachada')
 def cocina():
     use('COCINA')
-    box(381,430,-20,468,374,18.5,'corte'); box(400,430,-1.5,430,355,1.5,'terracota'); box(500,410,-1.4,240,20,1.41,'terracota')
-    wall(380,430,20,375,0,265,'muro'); wall(830,430,20,375,0,265,'muro')
-    wall(400,785,430,20,0,265,'muro',[(600,90,0,205),(415,170,118,168)]); window(415,791,170,8,118,50)
-    frame_door(600,785,90,20,0,205,'puerta_ext'); leaf(604,796,82,0,0,201,'puerta_ext',True)
-    # revoque exterior
-    box(378,532,0,2,273,281,'fachada'); wall(378,805,472,2,0,281,'fachada',[(600,90,0,205),(415,170,118,168)])
-    # muebles en L: oeste + sur, como en la foto de referencia
-    box(400,520,0,57,265,8,'nogal'); box(400,520,8,60,85,80,'roble',.2); box(400,665,8,60,120,80,'roble',.2); box(460,728,0,125,57,8,'nogal'); box(460,725,8,125,60,80,'roble',.2)
-    box(400,518,88,63,87,4,'mesada',.4); box(400,665,88,63,120,4,'mesada',.4); box(463,722,88,125,63,4,'mesada',.4)
-    for y in (562,): box(460,y,10,.5,.5,76,'negro'); 
-    for x in (502,543): box(x,724.6,10,.4,.5,76,'negro')
-    for x in (497,506,538,547): box(x,722.5,52,1.2,1.5,26,'negro',.2)
-    for y in (556,567): box(460.5,y,52,1.5,1.2,26,'negro',.2)
-    box(400,606,2,62,58,88,'acero',.6); box(462,611,16,1,48,48,'pantalla',.3); box(463,612,68,2.5,46,2,'acero',.5); box(402,608,90,58,54,1.5,'negro',.4)
-    for a in (418,446):
-        for b in (622,649): cyl(a,b,91.5,7.5,1.6,'hierro'); box(a-9,b-.6,93,18,1.2,1,'hierro'); box(a-.6,b-9,93,1.2,18,1,'hierro')
-    prism=[(400,165),(446,165),(446,170),(425,182),(400,182)]; prism_xz(prism,606,664,'acero'); box(400,623,182,24,24,83,'acero',.3)
-    box(400,480,0,.6,305,0.1,'subway'); box(400,518,92,.8,267,73,'subway'); box(400,784.2,92,190,.8,26,'subway')
-    box(400,672,140,20,100,3,'roble_y',.3); box(480,738,91,58,38,1.3,'acero',.5); tube((510,780,92),(510,780,122),1.2,'negro'); tube((510,780,122),(510,762,120),1.1,'negro')
-    plant(409,690,143,'pothos',45,7,'ceramica',4); 
-    for i,y in enumerate((718,731,744)): cyl(410,y,143,4.5,13,('tela_ocre','ceramica','tela_clara')[i])
-    plant(560,755,92,'ficus',28,8,'blanco',8); box(432,768,92,22,2,32,'roble',.5)
-    cyl(436,535,92,6,15,'ceramica')
-    box(762,640,2,66,72,182,'acero',1); box(761.4,640,120,1,72,.8,'negro'); box(757,644,60,3,2,55,'negro',.4); box(757,644,126,3,2,40,'negro',.4)
-    lathe(600,640,[(19,205),(17,212),(6,222),(2,224)],'negro'); tube((600,640,224),(600,640,265),.4,'negro'); cyl(600,640,207,5,5,'foco'); light(600,640,204,20,20,22)
-    for x,y in ((500,560),(720,560),(500,720),(720,720)): spot(x,y,265,16)
-    box(560,590,0,130,70,.9,'yute')
+    box(381,430,-20,468,374,18.5,'corte'); box(400,430,-1.5,430,355,.4,'junta'); box(500,410,-1.4,240,20,1.41,'terracota')
+    # al sur está pegada al Dep 2: muro ciego. La puerta existente da al patio, por el costado oeste
+    wall(380,430,20,375,0,265,'muro',[(545,90,0,205)]); wall(830,430,20,375,0,265,'muro'); wall(400,785,430,20,0,265,'muro')
+    frame_door(380,545,20,90,0,205,'puerta_ext'); use('P_cocina'); leaf(396,549,82,-4,0,201,'puerta_ext',True); use('COCINA')
+    wall(377,532,3,273,0,281,'fachada',[(545,90,0,205)])
+    # La cocina que ya existe, de las fotos: frente de mesada contra la medianera este, isla con anafe y campana.
+    # Medidas de muebles estimadas por foto; el pasaplatos al Dep 2 (muro sur) se dibuja cerrado.
+    box(500,411,-1,240,19,1,'terracota') if False else None
+    A,B_=40,14   # piso existente: cerámico grande beige con taco topo
+    for i in range(-14,20):
+        for j in range(-14,20):
+            ox,oy=560+i*A-j*B_,600+i*B_+j*A
+            for q,mm in (([(ox,oy),(ox+A,oy),(ox+A,oy+A),(ox,oy+A)],'ceramico'),([(ox+A-0,oy+A-B_+B_),(ox+A,oy+A),(ox+A,oy+A),(ox+A,oy+A)],None),([(ox,oy+A),(ox+0,oy+A),(ox,oy+A),(ox,oy+A)],None),([(ox-B_,oy+A-B_+B_-B_),(ox,oy+A-B_),(ox,oy+A),(ox-B_,oy+A)],'taco')):
+                if not mm: continue
+                cx=sum(p[0] for p in q)/4; cy=sum(p[1] for p in q)/4; q=[(p[0]+(.2 if p[0]<cx else -.2),p[1]+(.2 if p[1]<cy else -.2)) for p in q]
+                for nx,ny,c in ((-1,0,-400),(1,0,830),(0,-1,-430),(0,1,785)): q=recorta(q,nx,ny,c) if q else q
+                if len(q)>2: add('ceramico',[V(x,y,.15) for x,y in q],[tuple(range(len(q)))],mm)
+    box(400,430,-1,430,355,1,'junta')
+    box(400,430,0,100,.8,265,'verde'); box(740,430,0,90,.8,265,'verde')      # el muro verde: lo que queda a los lados del vano
+    E=830
+    def frente(y0,y1,z0,z1,m,n,x=772,man=True):
+        box(x,y0,z0,E-x,y1-y0,z1-z0,m,.2); g=(y1-y0)/n
+        for i in range(n):
+            box(x-1.8,y0+i*g+.3,z0+.4,1.8,g-.6,z1-z0-.8,m,.25)
+            if man: yy=y0+i*g+(g-5 if i%2==0 else 5); L=min(26,(z1-z0)*.45); zz=(z1-L-5) if z0<100 else (z0+5); tube((x-4.6,yy,zz),(x-4.6,yy,zz+L),.55,'acero',8)
+    # lavarropas en la esquina noreste
+    box(768,436,1,60,59,84,'blanco',1.5); n=40
+    def disco(x,yc,zc,r0,mm,t=2):
+        v=[V(x+k,yc+r0*math.cos(2*math.pi*i/n),zc+r0*math.sin(2*math.pi*i/n)) for k in (0,-t) for i in range(n)]
+        add('disco',v,[tuple(range(n)),tuple(range(n,2*n))]+[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)],mm)
+    disco(768,466,42,21,'acero',2.5); disco(765.6,466,42,16.5,'pantalla',2.5); box(767,440,73,1.2,51,9,'tela_gris')
+    frente(434,500,150,212,'crema',2,796)
+    # torre de horno y microondas
+    box(772,500,8,58,62,206,'wengue',.3); frente(501,561,10,74,'wengue',2); box(769,503,77,3,56,58,'acero',.4); box(768,507,82,1.2,48,38,'pantalla',.3); tube((765,509,125),(765,553,125),.9,'acero',8)
+    box(770.5,503,137,2,56,74,'pantalla'); box(764,506,138,40,50,29,'blanco',.8); box(763.4,508,141,.8,34,23,'pantalla')
+    # bajo mesada, bacha, revestimiento y alacenas
+    box(778,562,0,52,154,9,'wengue'); frente(562,716,10,87,'crema',4); box(768,562,87,62,154,3.5,'granito',.4)
+    box(828.6,562,90.5,1.4,154,58,'azulejo_cocina'); box(828.2,562,118,1.2,154,5,'taco')
+    box(778,606,90.6,40,62,.6,'acero',.2); box(782,610,90.9,32,25,.5,'pantalla'); box(782,639,90.9,32,25,.5,'pantalla')
+    tube((822,637,91),(822,637,128),1,'acero',10); tube((822,637,128),(808,637,133),1,'acero',10); tube((808,637,133),(806,637,112),1.3,'acero',10)
+    frente(562,602,150,212,'crema',2,796); box(797,602,150,33,34,62,'acero',.4); box(796,605,153,1.2,28,56,'translucido'); frente(636,716,150,212,'crema',2,796)
+    light(806,640,148.5,6,120,5,(1,.95,.88))
+    # torre despensa y caño de la esquina sureste
+    frente(716,782,8,86,'wengue',2,770); frente(716,782,87,214,'wengue',2,770); cyl(815,768,214,6,51,'blanco')
+    # isla con anafe
+    box(600,548,0,78,150,87,'crema',.3); box(603,551,0,72,144,8,'wengue') if False else None
+    box(578,522,87,112,200,3.5,'granito',1.2)
+    box(630,592,90.5,50,76,1.2,'acero',.4)
+    for a in (642,667):
+        for b in (606,630): cyl(a,b,91.6,5.5,1.4,'hierro'); box(a-9,b-.5,93,18,1,.9,'hierro'); box(a-.5,b-9,93,1,18,.9,'hierro')
+    box(634,644,91.6,42,20,1.6,'hierro',.3)
+    lathe(655,606,[(10,94),(10.8,95),(10.8,106),(10,106)],'acero'); lathe(655,606,[(10.8,106),(9,108.5),(2,109.5),(1.6,112)],'acero')
+    # campana de isla: bandeja y conducto al techo
+    box(622,572,163,66,116,7,'acero',.4); cyl(655,630,170,16,95,'acero',seg=64)
+    for i,(yy,mm) in enumerate(((585,'ceramica'),(676,'blanco'))): plant(640,yy,170,'pothos',26,6.5,mm,90+i)
+    # banquetas de caño
+    for yy in (585,655):
+        for u,w in ((-17,-17),(-17,17),(17,-17),(17,17)): tube((556+u,yy+w,0),(556+u*.85,yy+w*.85,64),1.3,'acero',10)
+        for w in (-16,16): tube((556-15,yy+w*.9,64),(556-20,yy+w,97),1.3,'acero',10)
+        for zz in (76,83,90,97): tube((556-17-(zz-70)*.1,yy-16,zz),(556-17-(zz-70)*.1,yy+16,zz),.8,'acero',8)
+        soft(556-17,yy-17,64,34,34,5,'naranja',2.5)
+    tube((540,585-14,20),(540,585+14,20),.9,'acero',8); tube((540,655-14,20),(540,655+14,20),.9,'acero',8)
+    lathe(600,700,[(6,90.5),(13,95),(15,99),(14,99)],'ceramica')
+    prism_xz([(545+17*math.cos(2*math.pi*i/48),190+17*math.sin(2*math.pi*i/48)) for i in range(48)],781.5,784.9,'negro'); prism_xz([(545+14.5*math.cos(2*math.pi*i/48),190+14.5*math.sin(2*math.pi*i/48)) for i in range(48)],781.1,782,'tela_clara'); box(544.4,780.7,190,1.2,.4,11,'negro'); box(545,780.7,189.4,8,.4,1.2,'negro')
+    for x,y in ((560,500),(735,500),(560,720),(735,700)): spot(x,y,265,16)
     # techo existente: queda a +2,80; el primer metro lo reemplaza la losa nueva
     use('DECK'); box(380,532,265,470,273,15,'cielo'); 
     for i in range(19):
@@ -560,18 +608,107 @@ def muebles_pa():
     plant(700,485,z,'ficus',80,15,'yute',21); cuadro(830,316,z+125,90,60,'E')
     for x,y in ((490,300),(600,215),(740,215),(560,440),(760,440)): spot(x,y,z+260,13)
 H2=240
+def recorta(poly, nx, ny, c):
+    """Recorta un polígono con el semiplano nx*x+ny*y<=c"""
+    o=[]
+    for (x0,y0),(x1,y1) in zip(poly,poly[1:]+poly[:1]):
+        a,b=nx*x0+ny*y0-c, nx*x1+ny*y1-c
+        if a<=0: o.append((x0,y0))
+        if a*b<0: u=a/(a-b); o.append((x0+(x1-x0)*u,y0+(y1-y0)*u))
+    return o
+def lajas(x0, y0, x1, y1, z, paso=52, seed=1, junta=7):
+    """Lajas irregulares sueltas sobre tierra, como las que ya hay en el patio."""
+    rnd=random.Random(seed); P=[]
+    ny=max(1,round((y1-y0)/paso)); nx=max(1,round((x1-x0)/paso))
+    for j in range(ny):
+        for i in range(nx): P.append((x0+(i+.5+rnd.uniform(-.42,.42)+(.25 if j%2 else -.25))*(x1-x0)/nx, y0+(j+.5+rnd.uniform(-.42,.42))*(y1-y0)/ny))
+    for k,(px,py) in enumerate(P):
+        q=[(x0+2,y0+2),(x1-2,y0+2),(x1-2,y1-2),(x0+2,y1-2)]
+        for m,(a,b) in enumerate(P):
+            if m==k: continue
+            dx,dy=a-px,b-py; L=math.hypot(dx,dy)
+            if L>paso*4: continue
+            q=recorta(q,dx/L,dy/L,(dx*px+dy*py)/L+L/2-junta*rnd.uniform(.35,.8))
+            if len(q)<3: break
+        if len(q)<3: continue
+        # contorno quebrado, no recto
+        r=[]
+        for (ax,ay),(bx_,by_) in zip(q,q[1:]+q[:1]):
+            L=math.hypot(bx_-ax,by_-ay); r.append((ax,ay)); n=int(L/11)
+            for t in range(1,n+1): u=t/(n+1); d=rnd.uniform(-1.6,.6); r.append((ax+(bx_-ax)*u-(by_-ay)/L*-d*-1, ay+(by_-ay)*u+(bx_-ax)/L*d))
+        n=len(r); h=rnd.uniform(2.2,3.6); v=[V(x,y,z) for x,y in r]+[V(x,y,z+h) for x,y in r]
+        o=add('laja',v,[tuple(range(n)),tuple(range(n,2*n))]+[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)],'laja',.7)
+        o.rotation_euler=(0,0,0); o.pass_index=k
+# Terreno completo, del croquis: y crece hacia la calle. Sólo el Dep 1 tiene medidas relevadas; el resto es proporción del croquis.
+PASAJE=280
 def contexto():
     use('CTX')
-    box(-700,430,-30,1080,1400,28,'laja'); box(380,805,-30,900,1000,28,'laja'); box(-70,-500,-30,70,930,28,'vecino')
-    box(-90,-400,0,20,2100,230,'bloque')                                  # muro del pasillo comunero
-    box(0,-600,-2,1500,597,430,'vecino'); box(853,0,-2,650,1500,310,'vecino')  # vecinos
-    box(-900,-500,-2,700,1500,300,'vecino')
-    box(-90000,-90000,-40,180000,180000,9,'pasto'); box(0,0,-30,850,430,9,'vecino'); box(-90,1480,0,1000,20,250,'bloque')
-    for i in range(9): bush(-20+i*105,1440,-2,58,(250,330,280)[i%3],50+i,900,'hoja' if i%3 else 'hoja2')
-    for i,(x,y,r,h) in enumerate(((-45,560,24,130),(-45,680,28,190),(-40,860,32,160),(-45,1000,36,220),(820,870,32,130),(825,990,34,170),(820,1130,30,120))): bush(x,y,-2,r,h,i,520,'hoja' if i%2 else 'hoja2')
-    rnd=random.Random(3)
-    for i in range(26): bush(-1500+i*170+rnd.uniform(-60,60),1900+rnd.uniform(0,900),150,170,rnd.uniform(300,560),80+i,1100,'hoja' if i%3 else 'hoja2',3.2)
-    plant(170,455,-2,'sansevieria',70,16,'ceramica',31); plant(395,840,-2,'ficus',90,18,'tela_ocre',32); plant(560,835,-2,'ficus',60,16,'ceramica',33); plant(735,838,-2,'sansevieria',60,16,'tela_ocre',34)
+    box(-90000,-90000,-60,180000,180000,30,'pasto')
+    box(0,430,-12,850,1700,8,'tierra'); box(0,2130,-12,850,620,8,'vereda'); box(0,1492,-6,440,638,3,'vereda')
+    # patio Dep 1: vereda de cemento que ya existe junto a la cocina y al garaje, y lajas sobre tierra
+    box(0,430,-6,378,112,3,'vereda'); box(292,542,-6,85,263,3,'vereda')
+    lajas(42,545,290,803,-4.6,seed=4); lajas(2,806,134,1488,-4.6,seed=9)
+    # pasaje comunero, con el muro del patio y los portones del croquis
+    box(-PASAJE,-20,-8,PASAJE,2790,5,'vereda'); box(-PASAJE-18,-20,-4,18,2790,240,'revoque_viejo')
+    for a,b in ((432,850),(1130,1560),(2070,2130)): box(-18,a,-4,18,b-a,232,'revoque_viejo')
+    porton(-12,850,280); porton(-12,1560,510)
+    porton(-PASAJE,2752,PASAJE-10,False); porton(-PASAJE,-14,PASAJE-6,False)
+    # Dep 2: una planta, pegado al patio y a la cocina
+    use('DEP2'); H=338
+    box(136,806,-4,304,684,H,'revoque_verde'); box(440,806,-4,412,1324,H-1,'revoque_verde')
+    for x,y,w,d in ((132,802,308,692),(436,802,418,1332)): box(x,y,H-4,w,d,5,'cemento')
+    lathe(640,1250,[(62,H+22),(66,H+28),(66,H+120),(58,H+138),(18,H+146),(18,H+152)],'blanco')
+    for a in (-45,45):
+        for b in (-45,45): box(635+a,1245+b,H,10,10,23,'hierro')
+    # Dep 3 y su patio a la calle
+    box(0,2130,-4,850,470,300,'revoque_viejo'); box(-3,2127,296,856,476,6,'cemento')
+    box(0,2735,-4,850,18,200,'revoque_viejo'); box(832,2600,-4,18,136,200,'revoque_viejo')
+    use('CTX')
+    box(-1600,2752,-12,4200,190,9,'vereda'); box(-3000,2942,-20,7000,700,8,'asfalto')
+    # vecinos: volúmenes genéricos
+    for x,y,w,d,h,m in ((852,-4,560,900,300,'revoque_viejo'),(852,900,620,980,360,'fachada'),(852,1890,560,830,290,'revoque_verde'),(-300,-900,700,880,330,'revoque_viejo'),(402,-760,900,740,300,'fachada'),
+                        (-1050,-300,730,900,310,'fachada'),(-980,640,660,1000,280,'revoque_verde'),(-1100,1700,780,1000,340,'revoque_viejo')):
+        box(x,y,-4,w,d,h,m); box(x-3,y-3,h-4,w+6,d+6,5,'cemento')
+def barrio():
+    use('CTX'); rnd=random.Random(12); ms=('fachada','revoque_verde','revoque_viejo','cemento','bloque')
+    for i in range(-9,10):
+        for j in range(-9,10):
+            x=i*1000+rnd.uniform(-60,60); y=j*1000+rnd.uniform(-60,60)
+            if -1700<x+430<2300 and -1700<y<4000: continue
+            if rnd.random()<.12: continue
+            w,d,h=rnd.uniform(620,900),rnd.uniform(620,900),rnd.choice((290,300,320,340,560,590)); box(x,y,-30,w,d,h,rnd.choice(ms)); box(x-4,y-4,h-32,w+8,d+8,8,'cemento')
+            if rnd.random()<.45: lathe(x+w/2,y+d/2,[(60,h+10),(62,h+110),(52,h+128),(16,h+135)],rnd.choice(('blanco','cemento','tela_azul')),seg=20)
+    for i in range(46):
+        a=rnd.uniform(0,6.28); q=rnd.uniform(2300,6500); x,y=430+q*math.cos(a),1000+q*math.sin(a); h=rnd.uniform(450,900); tube((x,y,-30),(x,y,h*.5),14,'nogal',8); bush(x,y,h*.38,h*.33,h*.62,300+i,900,'hoja' if i%3 else 'hoja2',h/150)
+def porton(x, y, L, sobre_y=True, h=215):
+    """Portón corredizo de caño y chapa"""
+    B=(lambda a,l,z,hh,t=5,m='hierro': box(x+3-t/2,y+a,z,t,l,hh,m,.3)) if sobre_y else (lambda a,l,z,hh,t=5,m='hierro': box(x+a,y+3-t/2,z,l,t,hh,m,.3))
+    n=max(2,round(L/95))
+    for z in (0,h/2-3,h-6): B(0,L,z,6)
+    for i in range(n+1): B(i*(L-6)/n,6,0,h)
+    B(3,L-6,3,h-6,1.4,'chapa')
+def patio():
+    """Propuesta de uso: lo que ya hay (lajas, macetas, cantero) ordenado, con una mesa."""
+    use('PATIO'); z=-1.5
+    # cantero contra el muro del pasaje, con enredadera
+    box(2,560,-4,38,240,46,'revoque_viejo',.5); box(6,564,38,30,232,3,'tierra')
+    for i in range(7): bush(21,580+i*34,38,17,(60,42,75)[i%3],200+i,170,'hoja' if i%2 else 'hoja2',.8)
+    rnd=random.Random(8); vs=[]; fs=[]
+    for i in range(1500):
+        yy=rnd.gauss(700,70); zz=40+190*rnd.random()**.8
+        if 566<yy<840: leafmesh(vs,fs,(1+rnd.uniform(0,9),yy,zz),rnd.uniform(-1.2,1.2),rnd.uniform(-.9,.5),rnd.uniform(6,11),5,1,3)
+    add('enredadera',vs,fs,'hoja',smooth=True)
+    # banco contra el muro del Dep 2 y mesa
+    box(150,762,z+40,140,40,5,'deck',.6)
+    for x in (156,276): box(x,766,z,8,32,40,'hierro',.3)
+    box(160,672,z+71,120,66,3.5,'deck',.6)
+    for x in (165,267):
+        for y in (677,725): box(x,y,z,7,7,71,'hierro',.3)
+    silla(190,655,z,90,'tela_clara','negro'); silla(250,655,z,90,'tela_clara','negro')
+    # estantes con macetas en el muro verde, como hoy
+    for x0,zz in ((160,150),(235,185)): box(x0,787,zz,62,17,3,'deck',.3)
+    for i,(x,zz) in enumerate(((172,153),(205,153),(248,188),(280,188))): plant(x,795,zz,'pothos',36,7,('barro','ceramica')[i%2],60+i)
+    plant(352,665,z,'ficus',105,20,'barro',32); plant(352,722,z,'sansevieria',62,17,'ceramica',33); plant(350,775,z,'ficus',70,16,'barro',34); plant(182,455,z,'sansevieria',70,16,'ceramica',31)
 def cielo(sun_el=36, sun_az=222, strength=.11, sun=5.5):
     """Luz de tarde ilustrativa: la orientación real del lote no está relevada. az desde el 'norte' del plano, sentido horario."""
     w=bpy.data.worlds.new('w'); bpy.context.scene.world=w; w.use_nodes=True; n=w.node_tree.nodes; l=w.node_tree.links
@@ -582,4 +719,5 @@ def cielo(sun_el=36, sun_az=222, strength=.11, sun=5.5):
     o.rotation_euler=d.to_track_quat('Z','Y').to_euler(); bpy.context.scene.collection.objects.link(o)
 def construir():
     bpy.ops.wm.read_factory_settings(use_empty=True); COL.clear(); M.clear(); materiales()
-    planta_baja(); planta_alta(); techo(); cocina(); deck_muebles(); muebles_pb(); muebles_pa(); contexto()
+    planta_baja(); planta_alta(); techo(); cocina(); deck_muebles(); muebles_pb(); muebles_pa(); contexto(); barrio(); patio()
+    import foto; foto.aplicar(M)

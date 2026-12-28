@@ -11,7 +11,7 @@ def pill(d,cx,cy,t,al):
 # (escena, desde, hasta, titulo, sub)
 T=[('armado',.2,2.0,'Lo que hay hoy','la cocina y el patio'),('armado',2.9,5.7,'Planta baja','living comedor, toilette y escalera'),('armado',6.9,9.8,'Planta alta','dos dormitorios, un baño y el deck'),('armado',10.9,12.8,'Terminado','81,7 m² nuevos entre las dos plantas'),
 ('paseo',.3,3.6,'Entrada',''),('paseo',5,9.2,'Living comedor','25,4 m²'),('paseo',10.4,13.6,'La escalera nace acá','tres escalones y un descanso en la esquina'),('paseo',13.9,16.6,'Tramo recto','sube contra la medianera'),('paseo',18.8,22.4,'Llega al pasillo','baño y dormitorio 2 a la derecha, principal a la izquierda'),('paseo',23.9,26.2,'Deck','sobre el techo de la cocina'),
-('principal',.2,2.8,'Dormitorio principal','13,9 m²'),('dormi2',.2,2.8,'Dormitorio 2','8,4 m²'),('bano',.2,2.8,'Baño','3,00 × 2,00'),('cocina',.2,2.8,'Cocina, desde el living','vano de 2,40 · equipamiento ilustrativo')]
+('principal',.2,2.8,'Dormitorio principal','13,9 m²'),('dormi2',.2,2.8,'Dormitorio 2','8,4 m²'),('bano',.2,2.8,'Baño','3,00 × 2,00'),('cocina',.2,2.8,'Cocina, desde el living','vano nuevo de 2,40'),('cocina2',.2,2.8,'Cocina, desde el patio','la que ya tenés, con el pasaplatos cerrado'),('patio',.2,2.8,'Patio','las lajas que ya están, mesa y cantero')]
 fade=lambda t,a,b: max(0,min(1,(t-a)/.3,(b-t)/.3))
 def spans():   # rótulos: ventana en que aparece cada uno, para el fundido
     s={}
