@@ -2,6 +2,7 @@ import json,os,subprocess,sys
 from PIL import Image,ImageDraw,ImageFont
 B=os.environ.get('TRABAJO','.')+'/'; W,H=1280,720; SS=2
 lab={int(k):v for k,v in json.load(open(B+'vid/labels.json')).items()}
+for v in lab.values(): v['L']=[l for l in v['L'] if l[0]!='Escalera' or v['t']<6]   # arriba la tapa el placard: el rótulo caía sobre él
 F=lambda w,s: ImageFont.truetype(f'{B}archivo{w}.ttf',s*SS)
 f1,f2,f3=F(500,17),F(700,30),F(500,18)
 def pill(d,cx,cy,t,al):
