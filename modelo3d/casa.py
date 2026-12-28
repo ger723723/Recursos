@@ -644,6 +644,7 @@ PASAJE=280
 def contexto():
     use('CTX')
     box(-90000,-90000,-60,180000,180000,30,'pasto')
+    box(0,0,-13,850,430,8,'vereda')   # piso del garaje actual
     box(0,430,-12,850,1700,8,'tierra'); box(0,2130,-12,850,620,8,'vereda'); box(0,1492,-6,440,638,3,'vereda')
     # patio Dep 1: vereda de cemento que ya existe junto a la cocina y al garaje, y lajas sobre tierra
     box(0,430,-6,378,112,3,'vereda'); box(292,542,-6,85,263,3,'vereda')

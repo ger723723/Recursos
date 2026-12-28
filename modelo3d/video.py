@@ -31,12 +31,13 @@ for n,g in ((1,G1),(2,G2),(3,G3)):
         for o in casa.COL[k].objects: o.parent=e
 LUZ=('LUZ_PB','LUZ_PA')
 def armado(t):
-    entra={1:1.6,2:5.6,3:9.8}; hid=set(LUZ)
+    entra={1:1.6,2:5.6,3:9.8}; hid=set(LUZ)|({'PATIO'} if t<1.6 else set())
     for n,g in ((1,G1),(2,G2),(3,G3)):
         u=(t-entra[n])/1.3; emp[n].location.z=9*(1-ease(u))**1.6 if u<1 else 0
         if u<=0: hid|=set(g)
     render.oculta(hid); a=math.radians(62+13*ease(t/13)); el=ease((t-9.6)/2.6); r=1300+150*el; h=2150-1560*el
-    eye=(430+r*math.cos(a)*-.9, 430+r*math.sin(a)*.95, h); render.aim(cam,eye,(425,430-10*el,120+110*el)); cam.data.lens=35.5-6.5*el
+    eye=(430+r*math.cos(a)*-.9, 430+r*math.sin(a)*.95, h); m=lambda p,q: tuple(i+(j-i)*el for i,j in zip(p,q))
+    a0=math.radians(62+13*ease(t/13)); eye=m((430-1300*math.cos(a0)*.9,430+1300*math.sin(a0)*.95,2150),(-330,1330,960)); render.aim(cam,eye,m((425,430,120),(400,540,230))); cam.data.lens=35.5-7.5*el; cam.data.clip_start=.03
     s.view_settings.exposure=-.1; s.view_settings.white_balance_temperature=7000
     L=[]
     if .3<t<1.7: L+=[('Cocina existente',(630,600,0)),('Patio',(190,700,0))]
@@ -50,18 +51,18 @@ MIRA=[(0,150,430,185),(1.4,170,430,175),(2.6,120,200,150),(4.2,130,60,130),(5.0,
 def paseo(t):
     render.oculta(('P_toilette',) if False else ()); 
     for e in emp.values(): e.location.z=0
-    render.aim(cam,smooth(OJO,t),smooth(MIRA,t)); cam.data.lens=19
+    render.aim(cam,smooth(OJO,t),smooth(MIRA,t)); cam.data.lens=19; cam.data.clip_start=.03
     dentro=ease((t-2.4)/1.8)*(1-ease((t-22.6)/1.6)); s.view_settings.exposure=.1+.9*dentro; s.view_settings.white_balance_temperature=7200-1900*dentro
     return []
-def toma(hid, e0, e1, m0, m1, lens, ex=1.0):
+def toma(hid, e0, e1, m0, m1, lens, ex=1.0, corte=.03):
     def f(t):
-        u=t/3; render.oculta(hid); render.aim(cam,tuple(a+(b-a)*u for a,b in zip(e0,e1)),tuple(a+(b-a)*u for a,b in zip(m0,m1)),True,lens); cam.data.lens=lens
-        s.view_settings.exposure=ex; s.view_settings.white_balance_temperature=5300; return []
+        u=min(1,t/3.5); render.oculta(hid); render.aim(cam,tuple(a+(b-a)*u for a,b in zip(e0,e1)),tuple(a+(b-a)*u for a,b in zip(m0,m1)),True,lens); cam.data.lens=lens; cam.data.clip_start=corte
+        s.view_settings.exposure=ex; s.view_settings.white_balance_temperature=5300 if ex>.5 else 7200; return []
     return f
 P=PA
 ESC=[('armado',13,armado),('paseo',26.5,paseo),
- ('principal',3,toma(('P_principal',),(446,275,P+150),(490,300,P+148),(760,325,P+95),(760,335,P+95),17)),
- ('dormi2',3,toma(('P_dormi2',),(316,402,P+150),(292,392,P+148),(90,345,P+88),(80,330,P+88),16)),
+ ('principal',4,toma(('P_principal',),(215,300,P+150),(215,336,P+150),(760,316,P+112),(760,326,P+112),27.5,1.3,2.79)),
+ ('dormi2',4,toma(('P_dormi2',),(-235,358,P+152),(-235,384,P+152),(300,366,P+108),(300,370,P+108),34,1.3,2.56)),
  ('bano',3,toma(('P_bano',),(318,196,P+150),(294,192,P+148),(110,80,P+92),(100,85,P+92),16,.95)),
  ('cocina',3,toma((),(640,215,152),(650,330,152),(640,640,118),(665,640,116),19,.95)),
  ('cocina2',3,toma(('P_cocina',),(408,592,155),(432,600,154),(700,612,108),(705,610,108),17,.95)),
