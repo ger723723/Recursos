@@ -431,6 +431,7 @@ def escalera(sof):
         x=718-i*12; k=5+int((725-x)//26); tube((x,117,k*R),(x,117,4*R+4+(720-x)/86*(R*92/26-4)+h),.8,'hierro',8)
     use('PA')
 def planta_alta():
+    use('PB'); box(-1.5,430,-4,21.5,100,263.9,'fachada')   # el muro medianero sube hasta el voladizo: sin luz entre la casa y la medianera
     use('PA'); H=260; z=PA
     # losa con el vacío de la escalera (440-830 x 20-120)
     for x,y,w,d in ((20.1,20.1,419.9,509.8),(440,120,389.9,409.9)):
@@ -648,11 +649,12 @@ def contexto():
     box(0,430,-12,850,1700,8,'tierra'); box(0,2130,-12,850,620,8,'vereda'); box(0,1492,-6,440,638,3,'vereda')
     # patio Dep 1: vereda de cemento que ya existe junto a la cocina y al garaje, y lajas sobre tierra
     box(0,430,-6,378,112,3,'vereda'); box(292,542,-6,85,263,3,'vereda')
-    lajas(42,545,290,803,-4.6,seed=4); lajas(2,806,134,1488,-4.6,seed=9)
+    lajas(50,545,290,803,-4.6,seed=4); lajas(20,806,134,1488,-4.6,seed=9)
     # pasaje comunero, con el muro del patio y los portones del croquis
     box(-PASAJE,-20,-8,PASAJE,2790,5,'vereda'); box(-PASAJE-18,-20,-4,18,2790,240,'revoque_viejo')
-    for a,b in ((432,850),(1130,1560),(2070,2130)): box(-18,a,-4,18,b-a,232,'revoque_viejo')
-    porton(-12,850,280); porton(-12,1560,510)
+    # la cara de afuera del muro va en la línea medianera, a filo con la casa (x=0)
+    for a,b in ((430,850),(1130,1560),(2070,2130)): box(0,a,-4,18,b-a,232,'revoque_viejo')
+    porton(6,850,280); porton(6,1560,510)
     porton(-PASAJE,2752,PASAJE-10,False); porton(-PASAJE,-14,PASAJE-6,False)
     # Dep 2: una planta, pegado al patio y a la cocina
     use('DEP2'); H=338
@@ -692,20 +694,20 @@ def patio():
     """Propuesta de uso: lo que ya hay (lajas, macetas, cantero) ordenado, con una mesa."""
     use('PATIO'); z=-1.5
     # cantero contra el muro del pasaje, con enredadera
-    box(2,560,-4,38,240,46,'revoque_viejo',.5); box(6,564,38,30,232,3,'tierra')
-    for i in range(7): bush(21,580+i*34,38,17,(60,42,75)[i%3],200+i,170,'hoja' if i%2 else 'hoja2',.8)
+    box(18,560,-4,30,240,46,'revoque_viejo',.5); box(20,564,38,24,232,3,'tierra')
+    for i in range(7): bush(33,580+i*34,38,14,(60,42,75)[i%3],200+i,170,'hoja' if i%2 else 'hoja2',.8)
     rnd=random.Random(8); vs=[]; fs=[]
     for i in range(1500):
         yy=rnd.gauss(700,70); zz=40+190*rnd.random()**.8
-        if 566<yy<840: leafmesh(vs,fs,(1+rnd.uniform(0,9),yy,zz),rnd.uniform(-1.2,1.2),rnd.uniform(-.9,.5),rnd.uniform(6,11),5,1,3)
+        if 566<yy<840: leafmesh(vs,fs,(19+rnd.uniform(0,9),yy,zz),rnd.uniform(-1.2,1.2),rnd.uniform(-.9,.5),rnd.uniform(6,11),5,1,3)
     add('enredadera',vs,fs,'hoja',smooth=True)
     # banco contra el muro del Dep 2 y mesa
-    box(150,762,z+40,140,40,5,'deck',.6)
-    for x in (156,276): box(x,766,z,8,32,40,'hierro',.3)
-    box(160,672,z+71,120,66,3.5,'deck',.6)
-    for x in (165,267):
+    box(158,762,z+40,140,40,5,'deck',.6)
+    for x in (164,284): box(x,766,z,8,32,40,'hierro',.3)
+    box(168,672,z+71,120,66,3.5,'deck',.6)
+    for x in (173,275):
         for y in (677,725): box(x,y,z,7,7,71,'hierro',.3)
-    silla(190,655,z,90,'tela_clara','negro'); silla(250,655,z,90,'tela_clara','negro')
+    silla(198,655,z,90,'tela_clara','negro'); silla(258,655,z,90,'tela_clara','negro')
     # estantes con macetas en el muro verde, como hoy
     for x0,zz in ((160,150),(235,185)): box(x0,787,zz,62,17,3,'deck',.3)
     for i,(x,zz) in enumerate(((172,153),(205,153),(248,188),(280,188))): plant(x,795,zz,'pothos',36,7,('barro','ceramica')[i%2],60+i)

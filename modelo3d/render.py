@@ -8,7 +8,7 @@ E=165
 # nombre: (ojo, mira, lente mm (sensor 36), ancho, alto, exposición, colecciones ocultas, orto)
 VISTAS = {
  'exterior':  ((78,838,160),(222,440,262),15.5,1300,1600,.15,(),0),
- 'patio':     ((52,560,162),(285,800,85),18,1600,1100,.4,(),0),
+ 'patio':     ((66,555,162),(285,800,85),18,1600,1100,.4,(),0),
  'exterior2': ((-330,1330,900),(400,560,190),30,1600,1100,-.1,(),0),
  'terreno':   ((-1750,3000,2500),(330,1480,0),36,1800,1200,-.1,(),0),
  'deck':      ((440,560,PA+158),(700,740,PA+80),20,1600,1100,0,(),0),
@@ -29,7 +29,7 @@ VISTAS = {
 CORTE = {'principal':2.79,'dormi2':2.56}   # la cámara está fuera del cuarto y se corta la pared que lo tapa
 RECTAS = set(VISTAS)-{'exterior2','maqueta_pb','maqueta_pa','terreno','maqueta_patio'}   # verticales a plomo (lente descentrada)
 ROT = {'terreno':{'Calle':(-350,3050,0),'Dep 3':(425,2360,300),'Cochera':(220,1800,0),'Dep 2':(560,1000,340),'Patio Dep 1':(150,700,0),'Dúplex nuevo|Dep 1':(425,260,590),'Pasaje comunero':(-140,1330,0)},
- 'maqueta_patio':{'Entrada|al living':(105,400,0),'Puerta|de la cocina':(410,590,0),'Mesa|para cuatro':(222,703,75),'Cantero':(24,660,60),'Paso libre|desde el portón':(80,860,0)},
+ 'maqueta_patio':{'Entrada|al living':(105,400,0),'Puerta|de la cocina':(410,590,0),'Mesa|para cuatro':(230,703,75),'Cantero':(33,660,60),'Paso libre|desde el portón':(80,860,0)},
  'maqueta_pb':{'Living comedor|25,4 m²':(270,235,0),'Toilette|2,9 m²':(525,100,230),'Escalera|sube':(700,60,150),'Cocina existente':(640,500,0),'Entrada':(105,440,0),'Patio':(190,690,0)},
  'maqueta_pa':{'Baño|3,00 × 2,00':(120,170,PA),'Dormitorio 2|3,00 × 2,80':(215,400,PA),'Pasillo|1,00':(380,260,PA),'Principal|13,9 m²':(570,290,PA),'Escalera|llega acá':(520,70,PA),'Deck|12,9 m²':(560,650,PA)}}
 def setup(spp):
