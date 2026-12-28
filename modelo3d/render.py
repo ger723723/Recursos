@@ -21,11 +21,12 @@ VISTAS = {
  'cocina':    ((640,212,152),(640,640,118),19,1600,1100,.95,(),0),
  'cocina2':   ((412,600,155),(700,612,108),17,1600,1100,.95,('P_cocina',),0),
  'pasillo':   ((385,30,PA+155),(379,500,PA+112),19,1100,1400,1.05,(),0),
- 'principal': ((446,290,PA+150),(760,335,PA+92),16,1600,1100,1.05,('P_principal',),0),
- 'dormi2':    ((314,400,PA+150),(90,330,PA+85),15,1600,1100,1.05,('P_dormi2',),0),
+ 'principal': ((215,318,PA+150),(760,322,PA+112),26.8,1600,1100,1.3,('P_principal',),0),
+ 'dormi2':    ((-235,372,PA+152),(300,368,PA+108),33,1600,1100,1.3,('P_dormi2',),0),
  'bano':      ((316,196,PA+150),(110,75,PA+90),15,1600,1100,.95,('P_bano',),0),
  'toilette':  ((455,215,150),(556,60,82),16,1100,1300,1.05,('P_toilette',),0),
 }
+CORTE = {'principal':2.79,'dormi2':2.56}   # la cámara está fuera del cuarto y se corta la pared que lo tapa
 RECTAS = set(VISTAS)-{'exterior2','maqueta_pb','maqueta_pa','terreno','maqueta_patio'}   # verticales a plomo (lente descentrada)
 ROT = {'terreno':{'Calle':(-350,3050,0),'Dep 3':(425,2360,300),'Cochera':(220,1800,0),'Dep 2':(560,1000,340),'Patio Dep 1':(150,700,0),'Dúplex nuevo|Dep 1':(425,260,590),'Pasaje comunero':(-140,1330,0)},
  'maqueta_patio':{'Entrada|al living':(105,400,0),'Puerta|de la cocina':(410,590,0),'Mesa|para cuatro':(222,703,75),'Cantero':(24,660,60),'Paso libre|desde el portón':(80,860,0)},
@@ -49,7 +50,7 @@ if __name__=='__main__':
     out,scale,spp=sys.argv[1],float(sys.argv[2]),int(sys.argv[3]); os.makedirs(out,exist_ok=True)
     casa.construir(); foto.cielo(91,1); cam=setup(spp); s=bpy.context.scene
     for n in (sys.argv[4:] or VISTAS):
-        eye,tgt,lens,w,h,ex,hid,ort=VISTAS[n]; t=time.time(); oculta(hid); aim(cam,eye,tgt,n in RECTAS,lens); s.view_settings.use_white_balance=True; s.view_settings.white_balance_temperature=5300 if n in RECTAS-{'exterior','patio','deck'} else 7200
+        eye,tgt,lens,w,h,ex,hid,ort=VISTAS[n]; t=time.time(); oculta(hid); cam.data.clip_start=CORTE.get(n,.03); aim(cam,eye,tgt,n in RECTAS,lens); s.view_settings.use_white_balance=True; s.view_settings.white_balance_temperature=5300 if n in RECTAS-{'exterior','patio','deck'} else 7200
         if ort: cam.data.type='ORTHO'; cam.data.ortho_scale=ort*casa.S
         else: cam.data.type='PERSP'; cam.data.lens=lens
         s.view_settings.exposure=ex; s.render.resolution_x=int(w*scale); s.render.resolution_y=int(h*scale); s.render.filepath=os.path.abspath(f'{out}/{n}.png')

@@ -599,13 +599,13 @@ def muebles_pa():
     for a,b in ((548,580),(742,776)): cortina(a,b,501,z+4,z+232)
     tube((540,501,z+233),(784,501,z+233),1,'negro')
     # dormitorio principal
-    placard(520,130,z,310,58,H2,4); cama(630,236,z,199,160,'E'); mesa_luz(789,193,z,40,38); mesa_luz(789,401,z,40,38)
-    box(545,220,z,150,195,1,'yute',.4)
+    placard(520,130,z,310,58,H2,4); cama(630,276,z,199,160,'E'); mesa_luz(789,234,z,40,38); mesa_luz(789,441,z,40,38)
+    box(545,258,z,150,195,1,'yute',.4)
     box(495,462,z+72,120,47,3,'nogal',.6)
     for a in (498,608):
         for b in (466,502): box(a,b,z,4,4,72,'negro',.3)
     silla(550,445,z,90,'tela_clara','nogal'); lathe(515,485,[(6,z+75),(8,z+82),(4,z+92),(4.5,z+93)],'ceramica'); box(545,474,z+75,32,22,1.6,'acero',.4)
-    plant(700,485,z,'ficus',80,15,'yute',21); cuadro(830,316,z+125,90,60,'E')
+    cuadro(830,356,z+125,90,60,'E')
     for x,y in ((490,300),(600,215),(740,215),(560,440),(760,440)): spot(x,y,z+260,13)
 H2=240
 def recorta(poly, nx, ny, c):
